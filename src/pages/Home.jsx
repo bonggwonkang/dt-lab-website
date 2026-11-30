@@ -61,7 +61,7 @@ function Contact() {
           <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-white mb-3">
             Join the Digital Transformation Lab!
           </motion.h2>
-          <motion.p variants={fadeUp} className="text-indigo-100 text-base max-w-lg mx-auto">
+          <motion.p variants={fadeUp} className="text-indigo-100 text-lg max-w-lg mx-auto">
             The Digital Transformation Lab welcomes highly motivated students who are interested in our research areas.
           </motion.p>
         </motion.div>
