@@ -106,7 +106,7 @@ function BarChart({ data }) {
               <div key={d.key} className="group relative flex-1 max-w-[36px] h-full flex flex-col justify-end items-center">
                 <span className="absolute z-10 px-1.5 py-0.5 rounded bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
                   style={{ bottom: `calc(${pct(d.value)} + 4px)` }}>
-                  {d.label}: {d.value ?? '-'}
+                  Visitors: {d.value ?? '-'}
                 </span>
                 <div className="w-full rounded-t bg-indigo-500 dark:bg-indigo-400 group-hover:bg-teal-500 dark:group-hover:bg-teal-400 transition-colors"
                   style={{ height: pct(d.value), minHeight: d.value ? 2 : 0 }} />
