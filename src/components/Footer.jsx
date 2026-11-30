@@ -51,8 +51,8 @@ export default function Footer() {
   const show = n => (n === null || n === undefined ? '-' : n.toLocaleString())
 
   return (
-    <footer className="border-t border-gray-200 dark:border-white/10 bg-white dark:bg-gray-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-center text-xs text-gray-500 dark:text-gray-400">
+    <footer className="bg-white dark:bg-gray-950">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 text-right text-xs text-gray-500 dark:text-gray-400">
         Today <span className="font-semibold text-gray-700 dark:text-gray-200">{show(counts?.day)}</span>
         <span className="mx-3 text-gray-300 dark:text-gray-600">|</span>
         Total <span className="font-semibold text-gray-700 dark:text-gray-200">{show(counts?.total)}</span>
