@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from 'react'
 const API = 'https://abacus.jasoncameron.dev'
 const NS = 'dt-lab-kumoh'
 const SEEN_KEY = 'dtlab-last-visit'
-// Counting started on this day; charts start here.
+// Counting started on this day; the monthly chart starts with its month.
+// Daily counts (keys "dYYYYMMDD") are still recorded for later use, but not shown.
 const FIRST_DAY = '20261130'
-const DAILY_SPAN = 30 // the daily chart shows at most this many recent days
 // November 2026 had visits only on its last day, before monthly keys existed,
 // so that day's count is the month's count.
 const MONTH_FROM_DAY = { '202611': 'd20261130' }
@@ -49,24 +49,10 @@ function loadCounts() {
   return started
 }
 
-const cache = {}
-
-function loadDaily(counts) {
-  if (cache.daily) return cache.daily
-  const days = []
-  for (let i = DAILY_SPAN - 1; i >= 0; i--) {
-    const d = dayKST(-i)
-    if (d >= FIRST_DAY) days.push(d)
-  }
-  const today = dayKST()
-  cache.daily = Promise.all(days.map(d =>
-    d === today && counts.day !== null ? counts.day : readCount('get', `d${d}`)
-  )).then(values => days.map((d, i) => ({ key: d, label: `${+d.slice(4, 6)}/${+d.slice(6)}`, value: values[i] })))
-  return cache.daily
-}
+let monthlyCache = null
 
 function loadMonthly(counts) {
-  if (cache.monthly) return cache.monthly
+  if (monthlyCache) return monthlyCache
   const current = dayKST().slice(0, 6)
   const months = []
   let y = +FIRST_DAY.slice(0, 4), m = +FIRST_DAY.slice(4, 6)
@@ -74,12 +60,12 @@ function loadMonthly(counts) {
     months.push(`${y}${String(m).padStart(2, '0')}`)
     if (++m > 12) { m = 1; y++ }
   }
-  cache.monthly = Promise.all(months.map(mo => {
+  monthlyCache = Promise.all(months.map(mo => {
     if (MONTH_FROM_DAY[mo]) return readCount('get', MONTH_FROM_DAY[mo])
     if (mo === current && counts.month !== null) return counts.month
     return readCount('get', `m${mo}`)
   })).then(values => months.map((mo, i) => ({ key: mo, label: `${mo.slice(2, 4)}.${mo.slice(4)}`, value: values[i] })))
-  return cache.monthly
+  return monthlyCache
 }
 
 // Round tick values (steps of 1, 2 or 5 times a power of ten) covering 0..max.
@@ -115,7 +101,7 @@ function BarChart({ data }) {
             <div key={t} className="absolute left-0 right-0 border-t border-dashed border-gray-200 dark:border-gray-700/70"
               style={{ bottom: pct(t) }} />
           ))}
-          <div className="absolute inset-0 flex items-end justify-center gap-1 px-1">
+          <div className="absolute inset-0 flex items-end justify-start gap-1 px-1">
             {data.map(d => (
               <div key={d.key} className="group relative flex-1 max-w-[36px] h-full flex flex-col justify-end items-center">
                 <span className="absolute z-10 px-1.5 py-0.5 rounded bg-gray-900 text-white dark:bg-white dark:text-gray-900 text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
@@ -128,7 +114,7 @@ function BarChart({ data }) {
             ))}
           </div>
         </div>
-        <div className="flex justify-center gap-1 px-1 mt-1">
+        <div className="flex justify-start gap-1 px-1 mt-1">
           {data.map((d, i) => (
             <div key={d.key} className="flex-1 max-w-[36px] text-center text-[10px] text-gray-500 dark:text-gray-400 whitespace-nowrap">
               {i % every === 0 || i === data.length - 1 ? d.label : ''}
@@ -143,8 +129,7 @@ function BarChart({ data }) {
 export default function Footer() {
   const [counts, setCounts] = useState(null)
   const [open, setOpen] = useState(false)
-  const [view, setView] = useState('daily')
-  const [series, setSeries] = useState({})
+  const [monthly, setMonthly] = useState(null)
   const boxRef = useRef(null)
 
   useEffect(() => {
@@ -154,12 +139,11 @@ export default function Footer() {
   }, [])
 
   useEffect(() => {
-    if (!open || !counts || series[view]) return
+    if (!open || !counts) return
     let alive = true
-    const load = view === 'daily' ? loadDaily : loadMonthly
-    load(counts).then(d => { if (alive) setSeries(s => ({ ...s, [view]: d })) })
+    loadMonthly(counts).then(d => { if (alive) setMonthly(d) })
     return () => { alive = false }
-  }, [open, counts, view, series])
+  }, [open, counts])
 
   // Close the chart on a click outside it.
   useEffect(() => {
@@ -170,11 +154,6 @@ export default function Footer() {
   }, [open])
 
   const show = n => (n === null || n === undefined ? '-' : n.toLocaleString())
-  const tab = v => `px-2.5 py-1 rounded-md text-xs font-medium transition-colors ${
-    view === v
-      ? 'bg-indigo-600 text-white'
-      : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/10'
-  }`
 
   return (
     <footer className="bg-white dark:bg-gray-950">
@@ -187,15 +166,9 @@ export default function Footer() {
           </button>
           {open && (
             <div className="absolute bottom-full right-0 mb-2 w-[28rem] max-w-[calc(100vw-2rem)] p-5 text-left rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-gray-900 shadow-2xl z-50">
-              <div className="flex items-center justify-between">
-                <div className="text-sm font-semibold text-gray-800 dark:text-gray-100">Visitors</div>
-                <div className="flex gap-1">
-                  <button type="button" className={tab('daily')} onClick={() => setView('daily')}>Daily</button>
-                  <button type="button" className={tab('monthly')} onClick={() => setView('monthly')}>Monthly</button>
-                </div>
-              </div>
-              {series[view]
-                ? <BarChart data={series[view]} />
+              <div className="text-sm font-semibold text-gray-800 dark:text-gray-100">Monthly visitors</div>
+              {monthly
+                ? <BarChart data={monthly} />
                 : <div className="h-52 flex items-center justify-center text-gray-400">Loading…</div>}
             </div>
           )}
