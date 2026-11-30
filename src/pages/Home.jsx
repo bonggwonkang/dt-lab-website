@@ -75,6 +75,8 @@ export default function Home() {
     <>
       <Hero />
       <Contact />
+      {/* Space under the join panel: twice the 30px subtitle text size. */}
+      <div className="h-[60px] bg-white dark:bg-gray-950" />
     </>
   )
 }
