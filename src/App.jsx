@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import Home from './pages/Home'
 import ResearchPage from './pages/ResearchPage'
 import NewsPage from './pages/NewsPage'
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/playground" element={<PlaygroundPage />} />
           </Routes>
         </main>
+        <Footer />
       </div>
     </HashRouter>
   )
