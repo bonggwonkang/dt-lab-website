@@ -21,7 +21,7 @@ function Hero() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
         <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-6xl">
           <motion.h1 variants={fadeUp}
-            className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-[1.05] mb-6 tracking-tight">
+            className="text-6xl md:text-8xl font-black text-gray-900 dark:text-white leading-[1.05] mb-6 tracking-tight">
             Welcome to the<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-teal-400">
               Digital Transformation
@@ -29,11 +29,14 @@ function Hero() {
           </motion.h1>
 
           <motion.p variants={fadeUp}
-            className="text-xl md:text-2xl text-gray-700 dark:text-white max-w-2xl leading-relaxed font-light">
-            We develop advanced digital transformation methodologies for{' '}
-            <span className="text-indigo-400 font-semibold">modeling</span>,{' '}
-            <span className="text-teal-400 font-semibold">optimizing</span>, and{' '}
-            <span className="text-violet-400 font-semibold">calibrating</span><br />
+            className="text-2xl md:text-3xl text-gray-700 dark:text-white leading-relaxed font-light">
+            We develop advanced digital transformation methodologies<br />
+            <span className="text-3xl md:text-4xl">
+              for{' '}
+              <span className="text-indigo-400 font-semibold">modeling</span>,{' '}
+              <span className="text-teal-400 font-semibold">optimizing</span>, and{' '}
+              <span className="text-violet-400 font-semibold">calibrating</span>
+            </span><br />
             production and material handling system simulations.
           </motion.p>
         </motion.div>
