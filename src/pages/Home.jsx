@@ -8,7 +8,7 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } }
 
 function Hero() {
   return (
-    <section className="relative flex items-center overflow-hidden bg-white dark:bg-gray-950">
+    <section className="relative flex-1 flex items-center overflow-hidden bg-white dark:bg-gray-950">
       <div className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',

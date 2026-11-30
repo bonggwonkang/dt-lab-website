@@ -24,7 +24,7 @@ export default function App() {
       <ScrollToTop />
       <div className="min-h-screen bg-white dark:bg-gray-950 flex flex-col">
         <Navbar />
-        <main className="flex-1">
+        <main className="flex-1 flex flex-col">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/research" element={<ResearchPage />} />
