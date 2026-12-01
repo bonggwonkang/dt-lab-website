@@ -68,17 +68,17 @@ const colorStyle = {
 
 const domains = [
   {
-    title: 'Semiconductor & Display Fabs',
+    title: 'Semiconductor & display fabs',
     desc: 'Pick-and-delivery operations for fabrication processes in fabs',
     video: { src: '[3D] FAB AMHS Animation 3.mp4', title: '3D Semiconductor Fab AMHS Simulation' },
   },
   {
-    title: 'Distribution Centers',
+    title: 'Distribution centers',
     desc: 'Automated storage and retrieval operations in warehousing systems',
     video: { src: '3D SVSRS.mp4', title: '3D Shuttle-based Storage and Retrieval System Simulation' },
   },
   {
-    title: 'Container Terminals',
+    title: 'Container terminals',
     desc: 'Maritime port operations for crane scheduling, vehicle routing, and storage management',
     video: { src: 'container terminal.mp4', title: 'Container Terminal Simulation' },
   },
