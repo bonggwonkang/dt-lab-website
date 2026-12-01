@@ -13,8 +13,8 @@ const topics = [
     title: 'System Modeling & Analysis',
     summary: 'High-fidelity simulation modeling for large-scale production and logistics systems',
     details: [
-      'Modelling of discrete-event simulation to understand production operations',
-      'Identification of operational bottlenecks through workload analysis and sensitivity studies',
+      'Discrete-event simulation modeling to capture complicated physics',
+      'Bottleneck identification, analysis, and mitigation',
       'Scenario-based analysis for facility design and operational planning',
     ],
     keywords: [
