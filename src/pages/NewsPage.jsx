@@ -259,7 +259,7 @@ function NewsModal({ item, onClose }) {
             </button>
           </div>
 
-          <h2 className="font-bold text-gray-900 dark:text-white text-base leading-snug mb-4">{item.title}</h2>
+          <h2 className="font-bold text-gray-700 dark:text-gray-300 text-base leading-snug mb-4">{item.title}</h2>
 
           {renderDesc(item.desc)}
         </div>
@@ -299,7 +299,7 @@ function NewsCard({ item, onCardClick }) {
           <span className="text-[11px] text-gray-500 dark:text-white">{item.date}</span>
         </div>
 
-        <p className="font-semibold text-gray-800 dark:text-gray-100 text-xs leading-snug flex-1 line-clamp-3">{item.title}</p>
+        <p className="font-semibold text-gray-600 dark:text-gray-400 text-xs leading-snug flex-1 line-clamp-3">{item.title}</p>
       </div>
     </motion.div>
   )
