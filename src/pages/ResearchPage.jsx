@@ -11,9 +11,9 @@ const topics = [
     num: 'I',
     color: 'indigo',
     title: 'System Modeling & Analysis',
-    summary: 'High-fidelity simulation modeling and analysis for large-scale production and logistics systems',
+    summary: 'High-fidelity simulation modeling for large-scale production and logistics systems',
     details: [
-      'Modelling of discrete-event simulation to faithfully mimic production floor operations',
+      'Modelling of discrete-event simulation to understand production operations',
       'Identification of operational bottlenecks through workload analysis and sensitivity studies',
       'Scenario-based analysis for facility design and operational planning',
     ],
@@ -28,7 +28,7 @@ const topics = [
     num: 'II',
     color: 'teal',
     title: 'Model Optimization',
-    summary: 'Simulation optimization for digital twin-based decision-making in production and logistics systems',
+    summary: 'Simulation optimization for digital twin-based decision-making',
     details: [
       'Tatical layout optimization under uncertain production demands',
       'Periodic operational planning and real-time control in fast evolving systems',
@@ -45,10 +45,10 @@ const topics = [
     num: 'III',
     color: 'violet',
     title: 'Model Calibration',
-    summary: 'Digital twin calibration to align simulation outcomes with real-world observations',
+    summary: 'Digital twin calibration to align simulation outcomes with field observations',
     details: [
-      'Identification and quantification of model discrepancy between simulation and physical systems',
-      'Bayesian inference for estimating calibration parameters in data-sparse environments',
+      'Identification and quantification of model discrepancy',
+      'Bayesian estimation of calibration parameters in data-sparse environments',
       'Uncertainty quantification in model predictions to support reliable decision-making',
     ],
     keywords: [
@@ -153,7 +153,7 @@ export default function ResearchPage() {
                   whileInView="visible"
                   viewport={{ once: true, margin: '-60px' }}
                   variants={stagger}
-                  className="grid md:grid-cols-2 gap-12 items-center"
+                  className="grid md:grid-cols-2 gap-10 items-center"
                 >
                   {/* Text side */}
                   <motion.div variants={fadeUp} className={isEven ? '' : 'md:order-2'}>
@@ -163,7 +163,7 @@ export default function ResearchPage() {
                     <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">
                       {t.title}
                     </h2>
-                    <p className="text-gray-500 dark:text-gray-400 leading-relaxed mb-6">{t.summary}</p>
+                    <p className="text-gray-500 dark:text-gray-400 md:text-[15px] leading-relaxed mb-6">{t.summary}</p>
                     <ul className="space-y-3 mb-8">
                       {t.details.map((d, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
