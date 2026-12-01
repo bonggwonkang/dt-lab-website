@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { MODULES } from './modules.js'
 import { setRoot, tex } from './core.js'
 import './prml.css'
@@ -17,6 +17,13 @@ export default function StatisticalModels({ slide, onSlide }) {
   const rootRef = useRef(null)
   const stageRef = useRef(null)
   const secs = useMemo(groups, [])
+  // Canvases read the theme colors when they draw, so redraw on a theme switch.
+  const [themeKey, setThemeKey] = useState(0)
+  useEffect(() => {
+    const onTheme = () => setThemeKey(k => k + 1)
+    window.addEventListener('themechange', onTheme)
+    return () => window.removeEventListener('themechange', onTheme)
+  }, [])
 
   const index = useMemo(() => {
     const k = MODULES.findIndex(m => m.p === slide && m.ready)
@@ -43,7 +50,7 @@ export default function StatisticalModels({ slide, onSlide }) {
     m.b(body)
     tex(host)
     return () => { host.innerHTML = '' }
-  }, [index])
+  }, [index, themeKey])
 
   return (
     <div className="prml" ref={rootRef}>
