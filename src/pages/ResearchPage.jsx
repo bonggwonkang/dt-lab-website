@@ -69,17 +69,14 @@ const colorStyle = {
 const domains = [
   {
     title: 'Semiconductor & display fabs',
-    desc: 'Pick-and-delivery operations for fabrication processes in fabs',
     video: { src: '[3D] FAB AMHS Animation 3.mp4', title: '3D Semiconductor Fab AMHS Simulation' },
   },
   {
     title: 'Distribution centers',
-    desc: 'Automated storage and retrieval operations in warehousing systems',
     video: { src: '3D SVSRS.mp4', title: '3D Shuttle-based Storage and Retrieval System Simulation' },
   },
   {
     title: 'Container terminals',
-    desc: 'Maritime port operations for crane scheduling, vehicle routing, and storage management',
     video: { src: 'container terminal.mp4', title: 'Container Terminal Simulation' },
   },
 ]
@@ -221,11 +218,10 @@ export default function ResearchPage() {
               {domains.map((d, i) => (
                 <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-4">
                   <div className="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
-                    <div className="flex items-center gap-3 mb-3">
+                    <div className="flex items-center gap-3">
                       <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-400">[{i + 1}]</span>
                       <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{d.title}</h3>
                     </div>
-                    <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">{d.desc}</p>
                   </div>
 
                   {d.video ? (
