@@ -14,7 +14,21 @@ const navLinks = [
   { name: 'Playground',   path: '/playground'   },
 ]
 
+// Dark is the default theme; the choice is remembered in this browser.
+function useTheme() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const toggle = () => {
+    const next = !dark
+    document.documentElement.classList.toggle('dark', next)
+    try { localStorage.setItem('dtlab-theme', next ? 'dark' : 'light') } catch { /* storage blocked */ }
+    setDark(next)
+  }
+  return [dark, toggle]
+}
+
 export default function Navbar() {
+  const [dark, toggleTheme] = useTheme()
+  const themeLabel = dark ? 'Light' : 'Dark'
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
@@ -69,6 +83,11 @@ export default function Navbar() {
                 </Link>
               )
             })}
+            <button type="button" onClick={toggleTheme}
+              className="ml-1 px-3.5 py-2 text-sm font-medium rounded-lg border border-gray-200 dark:border-white/15 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+              aria-label={`Switch to ${themeLabel.toLowerCase()} theme`}>
+              {themeLabel}
+            </button>
           </div>
 
           <div className="md:hidden flex items-center gap-1">
@@ -106,6 +125,10 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+            <button type="button" onClick={toggleTheme}
+              className="block w-full text-left px-6 py-3.5 text-sm font-medium border-l-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+              {themeLabel} theme
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
