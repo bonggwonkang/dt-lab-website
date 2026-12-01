@@ -25,30 +25,20 @@
 }
 
 /* ---------- Light theme: plain, academic look ----------
-   Dark is the default; every rule here applies only when <html> lacks .dark.
-   Classes written only for the dark background are flipped: light text becomes
-   dark, dark surfaces become light. */
+   The dark theme is the default; these rules apply only when <html> lacks .dark. */
 @layer components {
-  /* Times New Roman throughout; Korean falls back to a serif Hangul face */
-  html:not(.dark) body,
-  html:not(.dark) h1,
-  html:not(.dark) h2,
-  html:not(.dark) h3,
-  html:not(.dark) button,
-  html:not(.dark) .font-sans {
-    font-family: 'Times New Roman', Times, 'Noto Serif KR', 'Batang', serif;
-  }
   html:not(.dark) body {
     background-color: #ffffff;
-    color: #111827;
+    color: #1f2937;
   }
+
+  /* Serif headings, moderate weight, no tight tracking */
   html:not(.dark) h1,
   html:not(.dark) h2,
-  html:not(.dark) h3,
-  html:not(.dark) .font-black,
-  html:not(.dark) .font-extrabold {
-    font-weight: 700;
-    letter-spacing: 0;
+  html:not(.dark) h3 {
+    font-family: 'Source Serif 4', 'Pretendard Variable', Pretendard, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.005em;
   }
 
   /* Drop decorative grid lines, glows and fades */
@@ -69,74 +59,21 @@
   html:not(.dark) .bg-gradient-to-br {
     background-image: none;
     background-color: #f8fafc;
-    border-top: 1px solid #d1d5db;
-    border-bottom: 1px solid #d1d5db;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
   }
-  html:not(.dark) .bg-gradient-to-br .text-indigo-100 { color: #374151; }
+  html:not(.dark) .bg-gradient-to-br .text-white { color: #111827; }
+  html:not(.dark) .bg-gradient-to-br .text-indigo-100 { color: #4b5563; }
 
-  /* Light text written for the dark background turns dark.
-     White text on its own colored fill (buttons, badges, pills) stays white. */
-  html:not(.dark) .text-white:not([class*="bg-"]) { color: #111827; }
-  html:not(.dark) .text-gray-100,
-  html:not(.dark) .text-gray-200,
-  html:not(.dark) .text-gray-300 { color: #1f2937; }
-  html:not(.dark) .text-gray-400 { color: #4b5563; }
-  html:not(.dark) .text-gray-500 { color: #4b5563; }
-  html:not(.dark) .text-indigo-100,
-  html:not(.dark) .text-indigo-300,
-  html:not(.dark) .text-indigo-400 { color: #312e81; }
-  html:not(.dark) .text-indigo-500 { color: #3730a3; }
-  html:not(.dark) .text-teal-300,
-  html:not(.dark) .text-teal-400 { color: #115e59; }
-  html:not(.dark) .text-violet-300,
-  html:not(.dark) .text-violet-400 { color: #4c1d95; }
-  html:not(.dark) .text-blue-300,
-  html:not(.dark) .text-blue-400 { color: #1e3a8a; }
-  html:not(.dark) .text-blue-500 { color: #1e40af; }
-  html:not(.dark) .text-cyan-400 { color: #155e75; }
-  html:not(.dark) .text-amber-400 { color: #92400e; }
-  html:not(.dark) .hover\:text-white:hover,
-  html:not(.dark) .hover\:text-indigo-300:hover,
-  html:not(.dark) .hover\:text-indigo-400:hover { color: #1e3a8a; }
+  /* List numbers and News years were written white-only */
+  html:not(.dark) .font-mono.text-white,
+  html:not(.dark) .font-black.text-white { color: #111827; }
 
-  /* Dark surfaces written without a light variant turn light */
-  html:not(.dark) .bg-gray-950:not(video),
-  html:not(.dark) .bg-gray-900 {
-    background-color: #ffffff;
-    color: #111827;
-  }
-  html:not(.dark) .bg-gray-900.text-white { background-color: #111827; color: #ffffff; }
-  html:not(.dark) .shadow-xl { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
-
-  /* Solid accent fills read as ink rather than neon */
-  html:not(.dark) .bg-indigo-600 { background-color: #1e3a8a; }
-  html:not(.dark) .bg-indigo-500\/60 { background-color: #3730a3; }
-  html:not(.dark) .bg-blue-500\/60 { background-color: #1e40af; }
+  /* Bright accent colors written for a dark background, darkened for white */
+  html:not(.dark) .text-indigo-400 { color: #3730a3; }
+  html:not(.dark) .text-teal-400 { color: #0f766e; }
+  html:not(.dark) .text-violet-400 { color: #5b21b6; }
+  html:not(.dark) .text-blue-400 { color: #1d4ed8; }
+  html:not(.dark) .text-cyan-400 { color: #0e7490; }
+  html:not(.dark) .text-amber-400 { color: #b45309; }
 }
-
-/* PRML simulators on the Playground: flip their palette too. Canvases read these
-   variables when they draw, so they follow the theme. */
-html:not(.dark) .prml {
-  --ink:#111827; --ink-2:#374151; --muted:#6B7280;
-  --line:rgba(17,24,39,.12); --line-2:rgba(17,24,39,.24);
-  --surface:#FFFFFF; --sunken:#F3F4F6;
-  --accent:#3730A3; --accent-fill:#4338CA;
-  --cyan:#0E7490; --violet:#6D28D9; --teal:#0F766E;
-  --truth:#15803D; --fit:#C2410C; --obs:#1D4ED8;
-  --r0:#F5F7FF; --r1:#E0E7FF; --r2:#C7D2FE; --r3:#A5B4FC; --r4:#818CF8; --r5:#4F46E5;
-}
-html:not(.dark) .prml .card { box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-html:not(.dark) .prml .mtitle,
-html:not(.dark) .prml .ctrl .val,
-html:not(.dark) .prml .readout .v,
-html:not(.dark) .prml .nvi[aria-current="true"] { color:#111827; }
-html:not(.dark) .prml .readout .v.big { color:var(--accent); }
-html:not(.dark) .prml .mtitle { font-weight:700; letter-spacing:0; }
-html:not(.dark) .prml .nvi:hover { background:rgba(17,24,39,.05); color:#111827; }
-html:not(.dark) .prml .nvi[aria-current="true"] { background:rgba(67,56,202,.08); border-color:rgba(67,56,202,.45); }
-html:not(.dark) .prml button.act { background:#FFFFFF; }
-html:not(.dark) .prml button.act:hover,
-html:not(.dark) .prml button.act.on { color:#111827; background:rgba(67,56,202,.10); }
-html:not(.dark) .prml .soon { background:#F9FAFB; }
-html:not(.dark) .prml .mat.mtx .shape { color:#3730A3; }
-html:not(.dark) .prml .chip .msec { font-family:inherit; }

@@ -22,7 +22,6 @@ function useTheme() {
     document.documentElement.classList.toggle('dark', next)
     try { localStorage.setItem('dtlab-theme', next ? 'dark' : 'light') } catch { /* storage blocked */ }
     setDark(next)
-    window.dispatchEvent(new Event('themechange'))
   }
   return [dark, toggle]
 }
