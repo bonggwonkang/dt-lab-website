@@ -158,8 +158,16 @@ const items = [
     url: 'https://link.springer.com/chapter/10.1007/978-3-030-44783-0_6' },
 ]
 
-// Every news type shares one quiet label style.
-const badge = 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10'
+// Label colors per news type; shown at half opacity so they stay quiet.
+const typeStyle = {
+  journal:       { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
+  conference:    { dot: 'bg-teal-500',    badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800/50'        },
+  book:          { dot: 'bg-amber-500',   badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50'     },
+  patent:        { dot: 'bg-violet-500',  badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800/50'  },
+  funding:       { dot: 'bg-green-500',   badge: 'bg-green-50 dark:bg-green-950/60 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-800/50'     },
+  collaboration: { dot: 'bg-rose-400',    badge: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50'        },
+  award:         { dot: 'bg-yellow-400',  badge: 'bg-yellow-50 dark:bg-yellow-950/60 text-yellow-600 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-700/50'  },
+}
 
 function groupByYear(list) {
   const acc = list.reduce((g, p) => {
@@ -236,7 +244,7 @@ function NewsModal({ item, onClose }) {
         <div className="p-6">
           <div className="flex justify-between items-start mb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badge}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>
                 {item.type}
               </span>
               <span className="text-sm text-gray-500 dark:text-white">{item.date}</span>
@@ -283,7 +291,7 @@ function NewsRow({ item, onOpen }) {
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 mb-1">
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${badge}`}>{item.type}</span>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
           <span className="text-xs text-gray-500">{item.date}</span>
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors leading-snug line-clamp-2">
@@ -296,7 +304,7 @@ function NewsRow({ item, onOpen }) {
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-10 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -307,7 +315,7 @@ function PageHeader() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.h1 variants={fadeUp}
-            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05] mb-5">
+            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05]">
             News
           </motion.h1>
         </motion.div>
@@ -315,6 +323,8 @@ function PageHeader() {
     </section>
   )
 }
+
+const badgeOf = type => `${(typeStyle[type] || typeStyle.journal).badge} opacity-50`
 
 export default function NewsPage() {
   const [selectedItem, setSelectedItem] = useState(null)

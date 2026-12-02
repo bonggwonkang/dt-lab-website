@@ -228,7 +228,7 @@ function JournalEntry({ num, item, journalColor = 'text-indigo-500 dark:text-ind
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-10 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -239,7 +239,7 @@ function PageHeader() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.h1 variants={fadeUp}
-            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05] mb-5">
+            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05]">
             Publications
           </motion.h1>
         </motion.div>

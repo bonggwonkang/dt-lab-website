@@ -13,13 +13,6 @@ const activities = [
   'KCI journal paper preparation',
 ]
 
-const professor = {
-  name: 'Bonggwon Kang',
-  role: 'Assistant Professor',
-  affiliation: 'Department of Industrial Engineering\nKumoh National Institute of Technology',
-  email: 'kbk@kumoh.ac.kr',
-  photo: 'professor.jpg',
-}
 
 const students = [
   {
@@ -96,7 +89,7 @@ function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-10 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -107,7 +100,7 @@ function PageHeader() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.h1 variants={fadeUp}
-            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05] mb-5">
+            className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tight leading-[1.05]">
             Members
           </motion.h1>
         </motion.div>
@@ -146,36 +139,6 @@ export default function MembersPage() {
         </div>
       </section>
 
-      {/* Professor */}
-      <section className="py-6 bg-gray-50 dark:bg-gray-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeUp}
-              className="text-base font-semibold text-indigo-400 tracking-wide mb-4">
-              Principal Investigator
-            </motion.h2>
-            <motion.div variants={fadeUp}
-              className="flex flex-col sm:flex-row gap-8 items-start bg-white dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-white/10 p-8 hover:border-indigo-500/30 transition-all duration-300 max-w-2xl shadow-sm dark:shadow-none">
-              <MemberPhoto file={professor.photo} name="Bonggwon Kang" size="lg" />
-              <div className="flex-1">
-                <div className="flex items-baseline gap-3 flex-wrap mb-1">
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">{professor.name}</h3>
-                </div>
-                <p className="text-indigo-400 font-semibold text-sm mb-0.5">{professor.role}</p>
-                <p className="text-gray-500 dark:text-gray-300 text-sm whitespace-pre-line mb-3">{professor.affiliation}</p>
-                <a href={`mailto:${professor.email}`}
-                  className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-300 hover:text-indigo-400 transition-colors">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                  {professor.email}
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
 
       {/* Students */}
       <section className="py-6 bg-white dark:bg-gray-950">
