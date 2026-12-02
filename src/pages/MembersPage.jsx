@@ -121,12 +121,11 @@ export default function MembersPage() {
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold text-indigo-400 mb-4">
               Join the Digital Transformation Lab!
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 leading-relaxed mb-6 text-base">
+            <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 leading-relaxed mb-3 text-base">
               The Digital Transformation Lab welcomes highly motivated students who are interested in our research areas.
             </motion.p>
             <motion.div variants={fadeUp}>
-              <p className="text-base font-semibold text-indigo-400 tracking-wide mb-3">Student Activities</p>
-              <ul className="space-y-2">
+              <ul className="space-y-2 pl-6">
                 {activities.map((a, i) => (
                   <li key={a} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-200">
                     <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
@@ -144,10 +143,6 @@ export default function MembersPage() {
       <section className="py-6 bg-white dark:bg-gray-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
-            <motion.h2 variants={fadeUp}
-              className="text-base font-semibold text-teal-400 tracking-wide mb-5">
-              Researchers
-            </motion.h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {students.map(s => (
                 <motion.div key={s.name} variants={fadeUp}
