@@ -16,13 +16,9 @@ const activities = [
 const professor = {
   name: 'Bonggwon Kang',
   role: 'Assistant Professor',
-  affiliation: 'Dept. of Industrial Engineering\nKumoh National Institute of Technology',
+  affiliation: 'Department of Industrial Engineering\nKumoh National Institute of Technology',
   email: 'kbk@kumoh.ac.kr',
   photo: 'professor.jpg',
-  links: [
-    { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=QLqVgY0AAAAJ&hl=ko' },
-    { label: 'ResearchGate',   url: 'https://www.researchgate.net/profile/Bonggwon-Kang' },
-  ],
 }
 
 const students = [
@@ -168,21 +164,13 @@ export default function MembersPage() {
                 <p className="text-indigo-400 font-semibold text-sm mb-0.5">{professor.role}</p>
                 <p className="text-gray-500 dark:text-gray-300 text-sm whitespace-pre-line mb-3">{professor.affiliation}</p>
                 <a href={`mailto:${professor.email}`}
-                  className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-300 hover:text-indigo-400 transition-colors mb-3">
+                  className="inline-flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-300 hover:text-indigo-400 transition-colors">
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                   {professor.email}
                 </a>
-                <div className="flex gap-2">
-                  {professor.links.map(l => (
-                    <a key={l.label} href={l.url} target="_blank" rel="noreferrer"
-                      className="px-3 py-1 rounded-lg bg-white dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/20 text-gray-700 dark:text-white text-xs font-medium transition-colors border border-gray-300 dark:border-white/20">
-                      {l.label}
-                    </a>
-                  ))}
-                </div>
               </div>
             </motion.div>
           </motion.div>

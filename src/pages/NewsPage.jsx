@@ -158,15 +158,8 @@ const items = [
     url: 'https://link.springer.com/chapter/10.1007/978-3-030-44783-0_6' },
 ]
 
-const typeStyle = {
-  journal:       { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
-  conference:    { dot: 'bg-teal-500',    badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800/50'        },
-  book:          { dot: 'bg-amber-500',   badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50'     },
-  patent:        { dot: 'bg-violet-500',  badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800/50'  },
-  funding:       { dot: 'bg-green-500',   badge: 'bg-green-50 dark:bg-green-950/60 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-800/50'     },
-  collaboration: { dot: 'bg-rose-400',    badge: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50'        },
-  award:         { dot: 'bg-yellow-400',  badge: 'bg-yellow-50 dark:bg-yellow-950/60 text-yellow-600 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-700/50'  },
-}
+// Every news type shares one quiet label style.
+const badge = 'bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10'
 
 function groupByYear(list) {
   const acc = list.reduce((g, p) => {
@@ -178,14 +171,14 @@ function groupByYear(list) {
   return { grouped: acc, years: Object.keys(acc).sort((a, b) => b - a) }
 }
 
-function PhotoPlaceholder() {
+function PhotoPlaceholder({ small = false }) {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-2">
-      <svg className="w-10 h-10 text-gray-400 dark:text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className={`${small ? 'w-5 h-5' : 'w-10 h-10'} text-gray-400 dark:text-gray-700`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.2}
           d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
       </svg>
-      <span className="text-xs text-gray-400 dark:text-gray-700 font-medium tracking-wide">Photo coming soon</span>
+      {!small && <span className="text-xs text-gray-400 dark:text-gray-700 font-medium tracking-wide">Photo coming soon</span>}
     </div>
   )
 }
@@ -203,7 +196,6 @@ function renderDesc(desc) {
 
 function NewsModal({ item, onClose }) {
   const [imgFailed, setImgFailed] = useState(false)
-  const s = typeStyle[item.type] || typeStyle.journal
   const showImg = item.img && !imgFailed
 
   useEffect(() => {
@@ -244,7 +236,7 @@ function NewsModal({ item, onClose }) {
         <div className="p-6">
           <div className="flex justify-between items-start mb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${s.badge}`}>
+              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badge}`}>
                 {item.type}
               </span>
               <span className="text-sm text-gray-500 dark:text-white">{item.date}</span>
@@ -268,40 +260,37 @@ function NewsModal({ item, onClose }) {
   )
 }
 
-function NewsCard({ item, onCardClick }) {
+// One news item as a compact list row: small thumbnail, label and date, title.
+function NewsRow({ item, onOpen }) {
   const [imgFailed, setImgFailed] = useState(false)
-  const s = typeStyle[item.type] || typeStyle.journal
   const showImg = item.img && !imgFailed
 
   return (
-    <motion.div variants={fadeUp}
-      className="bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-200 dark:border-white/10 hover:border-indigo-500/30 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-200 overflow-hidden flex flex-col cursor-pointer group"
-      onClick={() => onCardClick(item)}
-    >
-      <div className="aspect-video bg-gray-100 dark:bg-gray-900/80 flex-shrink-0 overflow-hidden">
+    <motion.button type="button" variants={fadeUp} onClick={() => onOpen(item)}
+      className="w-full text-left flex items-center gap-4 py-3 group">
+      <div className="w-24 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800">
         {showImg ? (
           <img
             src={`${base}images/${item.img}`}
-            alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            alt=""
+            loading="lazy"
+            className="w-full h-full object-cover"
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <PhotoPlaceholder />
+          <PhotoPlaceholder small />
         )}
       </div>
-
-      <div className="p-3.5 flex flex-col flex-1">
-        <div className="flex flex-wrap items-center gap-1.5 mb-2">
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${s.badge}`}>
-            {item.type}
-          </span>
-          <span className="text-[11px] text-gray-500 dark:text-white">{item.date}</span>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${badge}`}>{item.type}</span>
+          <span className="text-xs text-gray-500">{item.date}</span>
         </div>
-
-        <p className="font-semibold text-gray-600 dark:text-gray-400 text-xs leading-snug flex-1 line-clamp-3">{item.title}</p>
+        <p className="text-sm text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors leading-snug line-clamp-2">
+          {item.title}
+        </p>
       </div>
-    </motion.div>
+    </motion.button>
   )
 }
 
@@ -341,21 +330,21 @@ export default function NewsPage() {
       <section className="py-12 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-          {/* Year sections with card grids */}
-          <div className="space-y-10">
+          {/* Year sections, each a compact list */}
+          <div className="space-y-8">
             {years.map(year => (
               <motion.div key={year}
                 initial="hidden" animate="visible"
                 variants={stagger}
               >
-                <motion.div variants={fadeUp} className="flex items-center gap-4 mb-8">
-                  <span className="text-3xl font-black text-white">{year}</span>
+                <motion.div variants={fadeUp} className="flex items-center gap-4 mb-1">
+                  <span className="text-xl font-bold text-white">{year}</span>
                   <span className="flex-1 h-px bg-gray-200 dark:bg-white/10" />
                 </motion.div>
 
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div className="divide-y divide-gray-200 dark:divide-white/5">
                   {grouped[year].map((p, i) => (
-                    <NewsCard key={i} item={p} onCardClick={setSelectedItem} />
+                    <NewsRow key={i} item={p} onOpen={setSelectedItem} />
                   ))}
                 </div>
               </motion.div>
