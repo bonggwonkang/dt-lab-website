@@ -89,7 +89,7 @@ function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-2.5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -115,7 +115,7 @@ export default function MembersPage() {
       <PageHeader />
 
       {/* Lab intro */}
-      <section className="py-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-white/10">
+      <section className="pt-2 pb-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold text-indigo-400 mb-4">

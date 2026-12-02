@@ -228,7 +228,7 @@ function JournalEntry({ num, item, journalColor = 'text-indigo-500 dark:text-ind
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-2.5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -253,7 +253,7 @@ export default function PublicationsPage() {
     <>
       <PageHeader />
 
-      <section className="py-10 bg-gray-50 dark:bg-gray-900">
+      <section className="pt-5 pb-10 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-10">
 

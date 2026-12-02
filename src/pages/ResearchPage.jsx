@@ -104,7 +104,7 @@ function VideoPlayer({ src, title }) {
 
 function PageHeader() {
   return (
-    <section className="pt-24 pb-10 bg-white dark:bg-gray-950 relative overflow-hidden">
+    <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -137,7 +137,7 @@ export default function ResearchPage() {
       <PageHeader />
 
       {/* Topics */}
-      <section className="pt-12 pb-8 bg-gray-50 dark:bg-gray-900">
+      <section className="pt-6 pb-8 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-10">
             {topics.map((t, idx) => {
