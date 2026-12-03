@@ -92,7 +92,7 @@ export default function ProfessorPage() {
                 <p className="text-gray-500 dark:text-gray-400 text-sm">Kumoh National Institute of Technology</p>
               </div>
 
-              <div className="space-y-2 text-sm w-full">
+              <div className="space-y-2 text-sm w-full p-4 rounded-xl bg-white dark:bg-white/10 border border-gray-300 dark:border-white/20">
                 <a href="mailto:kbk@kumoh.ac.kr"
                   className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-indigo-400 transition-colors">
                   <svg className="w-4 h-4 text-gray-400 dark:text-gray-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
