@@ -169,7 +169,7 @@ function SectionHeader({ label, color = 'indigo' }) {
   }
   const cls = styles[color] || styles.indigo
   return (
-    <motion.div variants={fadeUp} className={`flex items-center gap-4 mb-8 pb-4 border-b ${cls}`}>
+    <motion.div variants={fadeUp} className={`flex items-center gap-4 mb-4 pb-2 border-b ${cls}`}>
       <h2 className={`text-xl font-bold tracking-tight ${cls.split(' ').slice(0, 2).join(' ')}`}>{label}</h2>
     </motion.div>
   )

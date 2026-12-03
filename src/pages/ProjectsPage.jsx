@@ -156,7 +156,7 @@ export default function ProjectsPage() {
             {/* Research Projects */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
               <motion.div variants={fadeUp}
-                className="flex items-center gap-4 mb-8 pb-4 border-b text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40">
+                className="flex items-center gap-4 mb-4 pb-2 border-b text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40">
                 <h2 className="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">Research and Industrial Projects</h2>
               </motion.div>
               <div className="space-y-3">
@@ -170,7 +170,7 @@ export default function ProjectsPage() {
             {/* Patents */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
               <motion.div variants={fadeUp}
-                className="flex items-center gap-4 mb-8 pb-4 border-b text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/40">
+                className="flex items-center gap-4 mb-4 pb-2 border-b text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/40">
                 <h2 className="text-xl font-bold tracking-tight text-blue-600 dark:text-blue-400">Patents</h2>
               </motion.div>
               <div className="space-y-3">
@@ -184,7 +184,7 @@ export default function ProjectsPage() {
             {/* Industrial Education */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
               <motion.div variants={fadeUp}
-                className="flex items-center gap-4 mb-8 pb-4 border-b text-teal-600 dark:text-teal-400 border-teal-200 dark:border-teal-800/40">
+                className="flex items-center gap-4 mb-4 pb-2 border-b text-teal-600 dark:text-teal-400 border-teal-200 dark:border-teal-800/40">
                 <h2 className="text-xl font-bold tracking-tight text-teal-600 dark:text-teal-400">
                   Industrial Education (직장인 대상 교육과정,{' '}
                   <a href={courseUrl} target="_blank" rel="noreferrer" className="hover:underline">Link</a>)
