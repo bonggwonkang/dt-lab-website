@@ -218,7 +218,7 @@ export default function ResearchPage() {
               {domains.map((d, i) => (
                 <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-4">
                   <div className="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center justify-center gap-3">
                       <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-400">[{i + 1}]</span>
                       <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{d.title}</h3>
                     </div>
