@@ -196,7 +196,7 @@ export default function ResearchPage() {
       </section>
 
       {/* Application Domains */}
-      <section className="pt-8 pb-12 bg-white dark:bg-gray-950">
+      <section className="pt-4 pb-8 bg-white dark:bg-gray-950">
         <div className="absolute inset-0 pointer-events-none opacity-[0.04]"
           style={{
             backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
@@ -210,14 +210,14 @@ export default function ResearchPage() {
             viewport={{ once: true, margin: '-60px' }}
             variants={stagger}
           >
-            <motion.div variants={fadeUp} className="text-center mb-10">
+            <motion.div variants={fadeUp} className="text-center mb-5">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white tracking-tight">Application Domains</h2>
             </motion.div>
 
             <div className="grid md:grid-cols-3 gap-6">
               {domains.map((d, i) => (
-                <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-4">
-                  <div className="bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
+                <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-3">
+                  <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
                     <div className="flex items-center justify-center gap-3">
                       <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-400">[{i + 1}]</span>
                       <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{d.title}</h3>
