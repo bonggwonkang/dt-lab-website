@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import NewsSlider from '../components/NewsSlider'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -18,8 +19,8 @@ function Hero() {
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-6xl">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex flex-col xl:flex-row xl:items-center gap-10">
+        <motion.div initial="hidden" animate="visible" variants={stagger} className="flex-1 min-w-0">
           <motion.h1 variants={fadeUp}
             className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.05] mb-6 tracking-tight">
             Welcome to the<br />
@@ -39,6 +40,12 @@ function Hero() {
             </span><br />
             production and material handling system simulations.
           </motion.p>
+        </motion.div>
+
+        {/* Latest news, sliding by itself */}
+        <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
+          className="w-full max-w-sm xl:w-72 flex-shrink-0">
+          <NewsSlider />
         </motion.div>
       </div>
 

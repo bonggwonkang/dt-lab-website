@@ -11,7 +11,7 @@ const base = import.meta.env.BASE_URL
 
 // Photos go in public/images/
 // Numbered from oldest (1.jpg) to newest (38.jpg) — bottom of list = 1.jpg
-const items = [
+export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
   { date: '2026.08', type: 'journal', img: '39.png',
     title: 'New paper published in International Journal of Production Research',
@@ -159,7 +159,7 @@ const items = [
 ]
 
 // Label colors per news type; shown at half opacity so they stay quiet.
-const typeStyle = {
+export const typeStyle = {
   journal:       { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
   conference:    { dot: 'bg-teal-500',    badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800/50'        },
   book:          { dot: 'bg-amber-500',   badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50'     },
