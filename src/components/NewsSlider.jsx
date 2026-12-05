@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { items, typeStyle } from '../pages/NewsPage'
+import { items, typeStyle, NewsModal } from '../pages/NewsPage'
 
 const base = import.meta.env.BASE_URL
 const COUNT = 6 // latest news items shown on the home page
@@ -10,30 +10,28 @@ const INTERVAL = 4500 // ms per slide
 const latest = items.slice(0, COUNT)
 
 // Small news card for the home page: shows one recent item at a time and moves on by itself.
+// Clicking it opens the same enlarged view as on the News page.
 export default function NewsSlider() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [opened, setOpened] = useState(null) // item shown enlarged, as on the News page
 
   useEffect(() => {
-    if (paused) return
+    if (paused || opened) return
     const id = setTimeout(() => setIndex(i => (i + 1) % latest.length), INTERVAL)
     return () => clearTimeout(id)
-  }, [index, paused])
+  }, [index, paused, opened])
 
   const item = latest[index]
   const badge = (typeStyle[item.type] || typeStyle.journal).badge
 
   return (
+    <>
+    {/* Rendered on <body> so the slide-in animation around this card cannot shift the overlay. */}
+    {opened && createPortal(<NewsModal item={opened} onClose={() => setOpened(null)} />, document.body)}
     <div className="w-full rounded-2xl border border-gray-200 dark:border-white/15 bg-white/80 dark:bg-white/5 backdrop-blur-sm shadow-xl overflow-hidden"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="flex items-center justify-between px-4 pt-3 pb-2">
-        <span className="text-sm font-bold tracking-wide text-gray-900 dark:text-white">News</span>
-        <Link to="/news" className="text-xs text-gray-500 dark:text-gray-400 hover:text-indigo-400 transition-colors">
-          View all →
-        </Link>
-      </div>
-
-      <Link to="/news" className="block group">
+      <button type="button" onClick={() => setOpened(item)} className="block w-full text-left group">
         <div className="relative aspect-video bg-gray-100 dark:bg-gray-800 overflow-hidden">
           <AnimatePresence initial={false}>
             <motion.img key={item.img}
@@ -52,7 +50,7 @@ export default function NewsSlider() {
             {item.title}
           </p>
         </div>
-      </Link>
+      </button>
 
       <div className="flex justify-center gap-1.5 pb-3">
         {latest.map((n, i) => (
@@ -61,5 +59,6 @@ export default function NewsSlider() {
         ))}
       </div>
     </div>
+    </>
   )
 }

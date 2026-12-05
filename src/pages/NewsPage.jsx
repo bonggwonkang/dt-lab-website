@@ -20,7 +20,7 @@ export const items = [
   { date: '2026.07', type: 'conference', img: '42.jpg',
     title: 'Participated in the 5th Decision Under Uncertainty Workshop',
     desc: 'Participated in and presented at the 5th Decision Under Uncertainty Workshop.' },
-  { date: '2026.07', type: 'conference', img: '41.jpg',
+  { date: '2026.07', type: 'collaboration', img: '41.jpg',
     title: 'Invited talk at Hanwha Ocean',
     desc: 'Delivered an invited talk at Hanwha Ocean on digital twin and simulation.' },
   { date: '2026.06', type: 'conference', img: '37.jpg',
@@ -64,7 +64,7 @@ export const items = [
   { date: '2024.12', type: 'journal', img: '27.png',
     title: 'New paper published in Journal of the Korean Society of Supply Chain Management',
     desc: '"A Simulation Study of the Vehicle Repositioning Policy with the Minimum and Maximum Service Levels in a Demand Responsive Transit System" was published in the Journal of the Korean Society of Supply Chain Management. Abstract) Public transportation faces challenges due to the depopulation in rural areas and the increase in unprofitable routes caused by population polarization. Demand responsive transit has emerged to provide flexible public transit services tailored to various demand patterns. In this study, we present the vehicle repositioning policy based on the minimum and maximum service levels. The proposed policy is to adjust the service levels of each station for a prompt reaction to transit requests. To consider system complexity and dynamics, we develop a discrete-event simulation model and comparatively investigate the impact of the vehicle repositioning policy on operational performance.' },
-  { date: '2024.12.11', type: 'conference', img: '26.jpg',
+  { date: '2024.12.11', type: 'collaboration', img: '26.jpg',
     title: 'Talk at Hanwha Ocean',
     desc: 'I gave a talk at Hanwha Ocean in Geoje, titled "Recent Research on Digital Twin Construction: A Perspective of Management Science". We had discussions about current operational issues in the Shipbuilding Industry with field practitioners and a research direction to provide reliable production schedules considering numerous combinatorial constraints.' },
   { date: '2024.10.26', type: 'conference', img: '25.png',
@@ -202,7 +202,7 @@ function renderDesc(desc) {
   return before ? <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{before}</p> : null
 }
 
-function NewsModal({ item, onClose }) {
+export function NewsModal({ item, onClose }) {
   const [imgFailed, setImgFailed] = useState(false)
   const showImg = item.img && !imgFailed
 

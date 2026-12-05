@@ -44,7 +44,7 @@ function Hero() {
 
         {/* Latest news, sliding by itself */}
         <motion.div initial={{ opacity: 0, y: 32 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.4 }}
-          className="w-full max-w-sm xl:w-72 flex-shrink-0">
+          className="w-full max-w-sm xl:w-80 flex-shrink-0">
           <NewsSlider />
         </motion.div>
       </div>
