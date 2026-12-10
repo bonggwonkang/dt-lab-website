@@ -75,8 +75,8 @@ function PageHeader() {
             Playground
           </motion.h1>
           <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 text-lg max-w-2xl leading-relaxed">
-            A collection of materials we build for fun: computer models of production layouts and material
-            handling configurations for digital twin systems, and statistical models for digital twin applications.
+            A collection of materials we build for fun: production and material handling simulations,
+            and statistical models for digital twin applications.
           </motion.p>
         </motion.div>
       </div>
