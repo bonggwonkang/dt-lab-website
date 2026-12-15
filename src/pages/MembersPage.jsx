@@ -8,9 +8,9 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } 
 
 const activities = [
   'Exploration of technology trends and job market opportunities',
-  'Conference attendance and poster presentations',
+  'Conference attendance and presentations',
   'Competition participation',
-  'KCI journal paper preparation',
+  'Academic paper publications (SCIE, KCI)',
 ]
 
 
