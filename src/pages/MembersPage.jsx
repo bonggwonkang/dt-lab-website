@@ -139,7 +139,7 @@ export default function MembersPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {students.map(s => (
                 <motion.div key={s.name} variants={fadeUp}
-                  className={`bg-gray-50 dark:bg-gray-800/50 rounded-2xl p-6 border border-gray-200 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300 flex flex-col items-center text-center ${studentColorStyle[s.color].border}`}>
+                  className={`bg-transparent rounded-2xl p-6 border border-gray-300 dark:border-white/30 transition-all duration-300 flex flex-col items-center text-center ${studentColorStyle[s.color].border}`}>
                   <MemberPhoto file={s.photo} name={s.nameEn} size="md" />
                   <div className="mt-4">
                     <h3 className="font-bold text-gray-900 dark:text-white text-base">{s.nameEn} ({s.name})</h3>
@@ -157,7 +157,7 @@ export default function MembersPage() {
 
               {/* Recruiting */}
               <motion.div variants={fadeUp}
-                className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 border-2 border-dashed border-gray-200 dark:border-white/10 hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-center justify-center text-center min-h-[220px]">
+                className="bg-transparent rounded-2xl p-6 border-2 border-dashed border-gray-200 dark:border-white/10 hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-center justify-center text-center min-h-[220px]">
                 <div className="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center mb-3">
                   <svg className="w-5 h-5 text-gray-500 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
