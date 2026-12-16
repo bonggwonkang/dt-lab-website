@@ -16,7 +16,7 @@ function Hero() {
           <motion.h1 variants={fadeUp}
             className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.05] mb-6 tracking-tight">
             Welcome to the<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-indigo-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-indigo-600 dark:from-indigo-400 dark:to-indigo-400">
               Digital Transformation
             </span> Lab!
           </motion.h1>
@@ -26,9 +26,9 @@ function Hero() {
             We develop advanced digital transformation methodologies<br />
             <span className="text-2xl md:text-3xl">
               for{' '}
-              <span className="text-indigo-400 font-semibold">modeling</span>,{' '}
-              <span className="text-indigo-400 font-semibold">optimizing</span>, and{' '}
-              <span className="text-indigo-400 font-semibold">calibrating</span>
+              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">modeling</span>,{' '}
+              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">optimizing</span>, and{' '}
+              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">calibrating</span>
             </span><br />
             production and material handling system simulations.
           </motion.p>

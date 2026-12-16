@@ -341,7 +341,7 @@ export default function NewsPage() {
                 variants={stagger}
               >
                 <motion.div variants={fadeUp} className="flex items-center gap-4 mb-1">
-                  <span className="text-xl font-bold text-white">{year}</span>
+                  <span className="text-xl font-bold text-gray-900 dark:text-white">{year}</span>
                   <span className="flex-1 h-px bg-gray-200 dark:bg-white/10" />
                 </motion.div>
 

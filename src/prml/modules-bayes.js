@@ -107,7 +107,7 @@ export function p35(root){
 
 /* ===== slide 36 · Basis functions ===== */
 /* one colour per order j, the same in every panel of this module */
-const JC=['#CBD5E1','#7DD3FC','#FDE047','#C084FC','#F9A8D4','#5EEAD4','#FDBA74','#A5B4FC','#BEF264','#FCA5A5'];
+const JC=['#64748B','#0284C7','#CA8A04','#9333EA','#DB2777','#0D9488','#EA580C','#4F46E5','#65A30D','#DC2626'];
 const SUBS='₀₁₂₃₄₅₆₇₈₉';
 const niceStep=r=>{const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return(f<=1?1:f<=2?2:f<=5?5:10)*e};
 export function p36(root){

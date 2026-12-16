@@ -75,7 +75,7 @@ function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {
   const dim  = size === 'lg' ? 'w-24 h-24 text-2xl' : 'w-16 h-16 text-sm'
   const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
   return (
-    <div className={`${dim} rounded-full overflow-hidden bg-gray-300 dark:bg-gray-700 flex items-center justify-center font-bold text-indigo-400 ring-4 ring-gray-200 dark:ring-gray-800 shadow-lg flex-shrink-0`}>
+    <div className={`${dim} rounded-full overflow-hidden bg-gray-300 dark:bg-gray-700 flex items-center justify-center font-bold text-indigo-600 dark:text-indigo-400 ring-4 ring-gray-200 dark:ring-gray-800 shadow-lg flex-shrink-0`}>
       <img
         src={`${base}images/${file}`}
         alt={name}
@@ -111,7 +111,7 @@ export default function MembersPage() {
       <section className="pt-2 pb-4 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold text-indigo-400 mb-4">
+            <motion.h2 variants={fadeUp} className="text-2xl md:text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">
               Join the Digital Transformation Lab!
             </motion.h2>
             <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 leading-relaxed mb-3 text-base">
@@ -121,7 +121,7 @@ export default function MembersPage() {
               <ul className="space-y-2 pl-6">
                 {activities.map((a, i) => (
                   <li key={a} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-200">
-                    <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
+                    <span className="font-mono font-bold text-gray-900 dark:text-white flex-shrink-0">[{i + 1}]</span>
                     {a}
                   </li>
                 ))}
@@ -166,7 +166,7 @@ export default function MembersPage() {
                 <p className="text-sm font-semibold text-gray-900 dark:text-white">Recruiting</p>
                 <p className="text-xs text-gray-400 mt-1 max-w-[140px]">Motivated students welcome.</p>
                 <a href="mailto:kbk@kumoh.ac.kr"
-                  className="mt-3 text-xs text-indigo-400 font-medium hover:underline">
+                  className="mt-3 text-xs text-indigo-600 dark:text-indigo-400 font-medium hover:underline">
                   kbk@kumoh.ac.kr
                 </a>
               </motion.div>

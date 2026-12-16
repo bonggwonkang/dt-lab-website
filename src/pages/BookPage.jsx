@@ -50,7 +50,7 @@ export default function BookPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
                       d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
-                  <p className="text-indigo-400 font-bold text-sm">생산물류시스템:<br />시뮬레이션 모델링</p>
+                  <p className="text-indigo-600 dark:text-indigo-400 font-bold text-sm">생산물류시스템:<br />시뮬레이션 모델링</p>
                 </div>
               </div>
 
@@ -75,11 +75,11 @@ export default function BookPage() {
                   생산물류시스템: 시뮬레이션 모델링
                 </h2>
                 <p className="text-gray-500 text-sm mb-1">Production Logistics System: Simulation Modeling</p>
-                <p className="text-indigo-400 font-medium text-sm">Bonggwon Kang (강봉권), Soondo Hong (홍순도)</p>
+                <p className="text-indigo-600 dark:text-indigo-400 font-medium text-sm">Bonggwon Kang (강봉권), Soondo Hong (홍순도)</p>
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-4">About</h3>
+                <h3 className="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide mb-4">About</h3>
                 <p className="text-gray-500 dark:text-gray-400 leading-relaxed text-sm mb-3">
                   Modern production and logistics systems, such as semiconductor and display fabs, automotive assembly lines, and shipyards, consist of highly complex and large-scale processes where a single material interacts with numerous processing, storage, and transport facilities. To cope with such complexity and uncertainty, industries have increasingly adopted the concept of the digital twin.
                 </p>
@@ -92,7 +92,7 @@ export default function BookPage() {
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-4">Table of Contents</h3>
+                <h3 className="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide mb-4">Table of Contents</h3>
                 <ul className="space-y-1.5">
                   {[
                     'Introduction to Discrete-Event Simulation',
@@ -105,7 +105,7 @@ export default function BookPage() {
                     'Queuing Theory & Case Studies',
                   ].map((c, i) => (
                     <li key={c} className="flex items-baseline gap-3 text-sm text-gray-600 dark:text-gray-300">
-                      <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
+                      <span className="font-mono font-bold text-gray-900 dark:text-white flex-shrink-0">[{i + 1}]</span>
                       {c}
                     </li>
                   ))}
