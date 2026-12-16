@@ -10,14 +10,6 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } }
 function Hero() {
   return (
     <section className="relative flex-1 flex items-center overflow-hidden bg-white dark:bg-gray-950">
-      <div className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full flex flex-col xl:flex-row xl:items-center gap-10">
         <motion.div initial="hidden" animate="visible" variants={stagger} className="flex-1 min-w-0">
@@ -48,8 +40,6 @@ function Hero() {
           <NewsSlider />
         </motion.div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white dark:from-gray-900 to-transparent" />
     </section>
   )
 }

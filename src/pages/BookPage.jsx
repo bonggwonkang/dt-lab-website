@@ -9,13 +9,6 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } }
 function PageHeader() {
   return (
     <section className="pt-24 pb-2.5 bg-white dark:bg-gray-950 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
-      <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.h1 variants={fadeUp}

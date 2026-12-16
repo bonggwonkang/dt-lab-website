@@ -90,13 +90,6 @@ function VideoPlayer({ src, title }) {
 function PageHeader() {
   return (
     <section className="pt-24 pb-5 bg-white dark:bg-gray-950 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-        }}
-      />
-      <div className="absolute top-1/3 right-1/4 w-72 h-72 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div initial="hidden" animate="visible" variants={stagger}>
           <motion.h1 variants={fadeUp}
@@ -135,18 +128,18 @@ export default function ResearchPage() {
                   whileInView="visible"
                   viewport={{ once: true, margin: '-60px' }}
                   variants={stagger}
-                  className="grid md:grid-cols-3 gap-8 items-center"
+                  className="grid md:grid-cols-2 gap-10 items-center"
                 >
                   {/* Text side */}
-                  <motion.div variants={fadeUp} className={`md:col-span-2 ${isEven ? '' : 'md:order-2'}`}>
-                    <span className={`inline-block text-4xl font-black mb-3 ${s.num}`}>
+                  <motion.div variants={fadeUp} className={isEven ? '' : 'md:order-2'}>
+                    <span className={`inline-block text-4xl font-black mb-1 ${s.num}`}>
                       Topic {t.num}
                     </span>
-                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">
+                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2 leading-snug">
                       {t.title}
                     </h2>
-                    <p className="text-gray-500 dark:text-gray-400 md:text-[15px] leading-relaxed mb-6">{t.summary}</p>
-                    <ul className="space-y-3">
+                    <p className="text-gray-500 dark:text-gray-400 md:text-[15px] leading-relaxed mb-3">{t.summary}</p>
+                    <ul className="space-y-2">
                       {t.details.map((d, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
                           <span className="flex-shrink-0 font-mono font-bold text-white">[{i + 1}]</span>
@@ -157,7 +150,8 @@ export default function ResearchPage() {
                   </motion.div>
 
                   {/* Video side */}
-                  <motion.div variants={fadeUp} className={isEven ? '' : 'md:order-1'}>
+                  <motion.div variants={fadeUp}
+                    className={`w-full md:max-w-md ${isEven ? 'md:justify-self-end' : 'md:order-1 md:justify-self-start'}`}>
                     <VideoPlayer src={t.video.src} title={t.video.title} />
                   </motion.div>
                 </motion.div>
@@ -169,12 +163,6 @@ export default function ResearchPage() {
 
       {/* Application Domains */}
       <section className="pt-4 pb-8 bg-white dark:bg-gray-950">
-        <div className="absolute inset-0 pointer-events-none opacity-[0.08]"
-          style={{
-            backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
