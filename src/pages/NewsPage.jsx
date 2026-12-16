@@ -161,12 +161,12 @@ export const items = [
 // Label colors per news type; shown at half opacity so they stay quiet.
 export const typeStyle = {
   journal:       { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
-  conference:    { dot: 'bg-teal-500',    badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-800/50'        },
-  book:          { dot: 'bg-amber-500',   badge: 'bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/50'     },
-  patent:        { dot: 'bg-violet-500',  badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 border border-violet-200 dark:border-violet-800/50'  },
-  funding:       { dot: 'bg-green-500',   badge: 'bg-green-50 dark:bg-green-950/60 text-green-600 dark:text-green-400 border border-green-200 dark:border-green-800/50'     },
-  collaboration: { dot: 'bg-rose-400',    badge: 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/50'        },
-  award:         { dot: 'bg-yellow-400',  badge: 'bg-yellow-50 dark:bg-yellow-950/60 text-yellow-600 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-700/50'  },
+  conference:    { dot: 'bg-indigo-500',    badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'        },
+  book:          { dot: 'bg-indigo-500',   badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'     },
+  patent:        { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
+  funding:       { dot: 'bg-indigo-500',   badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'     },
+  collaboration: { dot: 'bg-indigo-400',    badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'        },
+  award:         { dot: 'bg-indigo-400',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-700/50'  },
 }
 
 function groupByYear(list) {

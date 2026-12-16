@@ -165,7 +165,7 @@ function highlightKang(text, color) {
 function SectionHeader({ label, color = 'indigo' }) {
   const styles = {
     indigo: 'text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40',
-    blue:   'text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/40',
+    blue:   'text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40',
   }
   const cls = styles[color] || styles.indigo
   return (
@@ -177,7 +177,7 @@ function SectionHeader({ label, color = 'indigo' }) {
 
 const pillStyle = {
   indigo: 'bg-indigo-500/60 dark:bg-indigo-600/60 border-indigo-500/60 dark:border-indigo-600/60',
-  blue:   'bg-blue-500/60 dark:bg-blue-600/60 border-blue-500/60 dark:border-blue-600/60',
+  blue:   'bg-indigo-500/60 dark:bg-indigo-600/60 border-indigo-500/60 dark:border-indigo-600/60',
 }
 
 function JournalEntry({ num, item, journalColor = 'text-indigo-500 dark:text-indigo-300', pillColor = 'indigo' }) {
@@ -265,7 +265,7 @@ export default function PublicationsPage() {
               <SectionHeader label="Korean Journals" color="blue" />
               <div className="space-y-5">
                 {koreanJournals.map((item, i) => (
-                  <JournalEntry key={i} num={koreanJournals.length - i} item={item} journalColor="text-blue-500 dark:text-blue-300" pillColor="blue" />
+                  <JournalEntry key={i} num={koreanJournals.length - i} item={item} journalColor="text-indigo-500 dark:text-indigo-300" pillColor="blue" />
                 ))}
               </div>
             </motion.div>

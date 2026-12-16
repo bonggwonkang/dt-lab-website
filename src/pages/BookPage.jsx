@@ -92,7 +92,7 @@ export default function BookPage() {
               </div>
 
               <div>
-                <h3 className="text-base font-semibold text-violet-400 tracking-wide mb-4">Table of Contents</h3>
+                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-4">Table of Contents</h3>
                 <ul className="space-y-1.5">
                   {[
                     'Introduction to Discrete-Event Simulation',

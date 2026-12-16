@@ -47,8 +47,8 @@ const topics = [
 
 const colorStyle = {
   indigo: { bar: 'bg-indigo-500', num: 'text-indigo-400' },
-  teal:   { bar: 'bg-teal-500',   num: 'text-teal-400'   },
-  violet: { bar: 'bg-violet-500', num: 'text-violet-400' },
+  teal:   { bar: 'bg-indigo-500',   num: 'text-indigo-400'   },
+  violet: { bar: 'bg-indigo-500', num: 'text-indigo-400' },
 }
 
 const domains = [
@@ -99,8 +99,8 @@ function PageHeader() {
           <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 text-lg max-w-2xl leading-relaxed">
             Our work spans three interconnected themes,{' '}
             <span className="text-indigo-400 font-medium">modeling</span> complex systems,{' '}
-            <span className="text-teal-400 font-medium">optimizing</span> their operations, and{' '}
-            <span className="text-violet-400 font-medium">calibrating</span> their predictive accuracy,
+            <span className="text-indigo-400 font-medium">optimizing</span> their operations, and{' '}
+            <span className="text-indigo-400 font-medium">calibrating</span> their predictive accuracy,
             unified by a statistical model-based digital transformation.
           </motion.p>
         </motion.div>

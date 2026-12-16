@@ -52,8 +52,8 @@ const models = [
 ]
 
 const colorStyle = {
-  odd:  { num: 'text-cyan-400',   hoverBorder: 'hover:border-cyan-500/40' },
-  even: { num: 'text-violet-400', hoverBorder: 'hover:border-violet-500/40' },
+  odd:  { num: 'text-indigo-400',   hoverBorder: 'hover:border-indigo-500/40' },
+  even: { num: 'text-indigo-400', hoverBorder: 'hover:border-indigo-500/40' },
 }
 
 const tabBase = 'px-5 py-2.5 rounded-xl text-sm font-semibold border transition-colors'

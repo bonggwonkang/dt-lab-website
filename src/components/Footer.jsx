@@ -108,7 +108,7 @@ function BarChart({ data }) {
                   style={{ bottom: `calc(${pct(d.value)} + 4px)` }}>
                   Visitors: {d.value ?? '-'}
                 </span>
-                <div className="w-full rounded-t bg-indigo-500 dark:bg-indigo-400 group-hover:bg-teal-500 dark:group-hover:bg-teal-400 transition-colors"
+                <div className="w-full rounded-t bg-indigo-500 dark:bg-indigo-400 group-hover:bg-indigo-500 dark:group-hover:bg-indigo-400 transition-colors"
                   style={{ height: pct(d.value), minHeight: d.value ? 2 : 0 }} />
               </div>
             ))}

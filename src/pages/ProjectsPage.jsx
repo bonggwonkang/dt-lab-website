@@ -127,9 +127,9 @@ function PageHeader() {
             className="text-lg md:text-xl text-gray-700 dark:text-white max-w-3xl leading-relaxed font-light">
             본 연구실에서는 컴퓨터 모델 기반{' '}
             <span className="text-indigo-400 font-semibold">의사결정 지능화</span>를 위한{' '}
-            <span className="text-teal-400 font-semibold">모델링 · 최적화 · 보정</span> 기법을 연구하고 있습니다.
+            <span className="text-indigo-400 font-semibold">모델링 · 최적화 · 보정</span> 기법을 연구하고 있습니다.
             산학협력을 통해 디지털트윈 기반 의사결정 고도화를 함께 실현하실{' '}
-            <span className="text-violet-400 font-semibold">파트너</span>를 찾습니다.
+            <span className="text-indigo-400 font-semibold">파트너</span>를 찾습니다.
           </motion.p>
         </motion.div>
       </div>
@@ -163,13 +163,13 @@ export default function ProjectsPage() {
             {/* Patents */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
               <motion.div variants={fadeUp}
-                className="flex items-center gap-4 mb-4 pb-2 border-b text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800/40">
-                <h2 className="text-xl font-bold tracking-tight text-blue-600 dark:text-blue-400">Patents</h2>
+                className="flex items-center gap-4 mb-4 pb-2 border-b text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40">
+                <h2 className="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">Patents</h2>
               </motion.div>
               <div className="space-y-3">
                 {patents.map((item, i) => (
                   <Entry key={i} label={`T${patents.length - i}`} item={item}
-                    details={[{ text: item.country }, { text: item.status, color: 'text-blue-500 dark:text-blue-300' }, { text: item.date }]} />
+                    details={[{ text: item.country }, { text: item.status, color: 'text-indigo-500 dark:text-indigo-300' }, { text: item.date }]} />
                 ))}
               </div>
             </motion.div>
@@ -177,8 +177,8 @@ export default function ProjectsPage() {
             {/* Industrial Education */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
               <motion.div variants={fadeUp}
-                className="flex items-center gap-4 mb-4 pb-2 border-b text-teal-600 dark:text-teal-400 border-teal-200 dark:border-teal-800/40">
-                <h2 className="text-xl font-bold tracking-tight text-teal-600 dark:text-teal-400">
+                className="flex items-center gap-4 mb-4 pb-2 border-b text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/40">
+                <h2 className="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">
                   Industrial Education (직장인 대상 교육과정,{' '}
                   <a href={courseUrl} target="_blank" rel="noreferrer" className="hover:underline">Link</a>)
                 </h2>

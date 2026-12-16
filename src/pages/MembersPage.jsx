@@ -66,8 +66,8 @@ const students = [
 ]
 
 const studentColorStyle = {
-  teal:   { border: 'hover:border-teal-500/30',   badge: 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-300 border-teal-200 dark:border-teal-800/60' },
-  violet: { border: 'hover:border-violet-500/30', badge: 'bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-300 border-violet-200 dark:border-violet-800/60' },
+  teal:   { border: 'hover:border-indigo-500/30',   badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
+  violet: { border: 'hover:border-indigo-500/30', badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
 }
 
 function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {

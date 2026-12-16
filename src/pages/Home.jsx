@@ -16,7 +16,7 @@ function Hero() {
           <motion.h1 variants={fadeUp}
             className="text-4xl md:text-6xl font-black text-gray-900 dark:text-white leading-[1.05] mb-6 tracking-tight">
             Welcome to the<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-teal-400">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-indigo-400">
               Digital Transformation
             </span> Lab!
           </motion.h1>
@@ -27,8 +27,8 @@ function Hero() {
             <span className="text-2xl md:text-3xl">
               for{' '}
               <span className="text-indigo-400 font-semibold">modeling</span>,{' '}
-              <span className="text-teal-400 font-semibold">optimizing</span>, and{' '}
-              <span className="text-violet-400 font-semibold">calibrating</span>
+              <span className="text-indigo-400 font-semibold">optimizing</span>, and{' '}
+              <span className="text-indigo-400 font-semibold">calibrating</span>
             </span><br />
             production and material handling system simulations.
           </motion.p>
@@ -46,7 +46,7 @@ function Hero() {
 
 function Contact() {
   return (
-    <section className="py-10 bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-700 relative overflow-hidden">
+    <section className="py-10 bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-700 relative overflow-hidden">
       <div className="relative max-w-3xl mx-auto px-4 text-center">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
           <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-white mb-3">
