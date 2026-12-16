@@ -12,7 +12,7 @@ export default {
         // so the dark backgrounds read deeper across the site.
         gray: {
           800: '#161d2a',
-          900: '#0a0f1a',
+          900: '#05080f',
           950: '#010309',
         },
         brand: {

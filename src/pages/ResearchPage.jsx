@@ -120,7 +120,6 @@ export default function ResearchPage() {
           <div className="space-y-6">
             {topics.map((t, idx) => {
               const s = colorStyle[t.color]
-              const isEven = idx % 2 === 0
               return (
                 <motion.div
                   key={t.num}
@@ -128,10 +127,10 @@ export default function ResearchPage() {
                   whileInView="visible"
                   viewport={{ once: true, margin: '-60px' }}
                   variants={stagger}
-                  className="grid md:grid-cols-2 gap-10 items-center"
+                  className="grid md:grid-cols-[minmax(0,1fr)_32rem] gap-6 items-center"
                 >
                   {/* Text side */}
-                  <motion.div variants={fadeUp} className={isEven ? '' : 'md:order-2'}>
+                  <motion.div variants={fadeUp}>
                     <span className={`inline-block text-4xl font-black mb-1 ${s.num}`}>
                       Topic {t.num}
                     </span>
@@ -151,7 +150,7 @@ export default function ResearchPage() {
 
                   {/* Video side */}
                   <motion.div variants={fadeUp}
-                    className={`w-full md:max-w-md ${isEven ? 'md:justify-self-end' : 'md:order-1 md:justify-self-start'}`}>
+                    className="w-full">
                     <VideoPlayer src={t.video.src} title={t.video.title} />
                   </motion.div>
                 </motion.div>
@@ -177,7 +176,7 @@ export default function ResearchPage() {
             <div className="grid md:grid-cols-3 gap-6">
               {domains.map((d, i) => (
                 <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-3">
-                  <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl px-4 py-2.5 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
+                  <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl px-4 py-2.5 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
                     <div className="flex items-center justify-center gap-3">
                       <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-400">[{i + 1}]</span>
                       <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{d.title}</h3>
