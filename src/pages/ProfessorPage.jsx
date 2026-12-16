@@ -74,13 +74,13 @@ export default function ProfessorPage() {
                   onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }}
                 />
                 <div className="w-full h-full items-center justify-center hidden">
-                  <span className="text-5xl font-black text-indigo-600 dark:text-indigo-400">BK</span>
+                  <span className="text-5xl font-black text-indigo-400">BK</span>
                 </div>
               </div>
 
               <div className="text-center md:text-left">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white whitespace-nowrap">Bonggwon Kang (강봉권)</h2>
-                <p className="text-indigo-600 dark:text-indigo-400 font-semibold text-sm mt-2">Assistant Professor</p>
+                <p className="text-indigo-400 font-semibold text-sm mt-2">Assistant Professor</p>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">Department of Industrial Engineering</p>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">Kumoh National Institute of Technology</p>
               </div>
@@ -130,21 +130,21 @@ export default function ProfessorPage() {
 
               {/* Education & Experience */}
               <div>
-                <h3 className="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide mb-6">
+                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-6">
                   Education &amp; Experience
                 </h3>
                 <div className="relative pl-6 border-l-2 border-gray-200 dark:border-white/10 space-y-6">
                   {experience.map((e, i) => (
                     <div key={i} className="relative">
                       <span className="absolute -left-4 top-2 w-3 h-3 rounded-full border-2 border-white dark:border-gray-900 bg-indigo-500" />
-                      <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-0.5">{e.year}</p>
+                      <p className="text-xs font-semibold text-indigo-400 mb-0.5">{e.year}</p>
                       <p className="font-semibold text-gray-900 dark:text-white text-sm leading-snug">
                         {e.title}
                         {e.advisor && (
                           <span className="font-normal text-gray-500 dark:text-gray-400">
                             {' ('}
                             <a href={e.advisorUrl} target="_blank" rel="noopener noreferrer"
-                              className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-300 transition-colors">
+                              className="text-indigo-400 hover:text-indigo-300 transition-colors">
                               {e.advisor}
                             </a>
                             {')'}
@@ -159,11 +159,11 @@ export default function ProfessorPage() {
 
               {/* Review Services */}
               <div>
-                <h3 className="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide mb-4">Review Services</h3>
+                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-4">Review Services</h3>
                 <ul className="space-y-1.5">
                   {reviewJournals.map((j, i) => (
                     <li key={i} className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
-                      <span className="font-mono font-bold text-gray-900 dark:text-white flex-shrink-0">[{i + 1}]</span>
+                      <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
                       {j}
                     </li>
                   ))}
@@ -172,11 +172,11 @@ export default function ProfessorPage() {
 
               {/* Teaching */}
               <div>
-                <h3 className="text-base font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide mb-4">Teaching</h3>
+                <h3 className="text-base font-semibold text-indigo-400 tracking-wide mb-4">Teaching</h3>
                 <ul className="space-y-2">
                   {teaching.map((t, i) => (
                     <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300 leading-snug">
-                      <span className="font-mono font-bold text-gray-900 dark:text-white flex-shrink-0">[{i + 1}]</span>
+                      <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
                       <span>
                         {t.course}
                         <span className="text-gray-400 dark:text-gray-500"> ({t.uni}, {t.term}{t.note ? `, ${t.note}` : ''})</span>

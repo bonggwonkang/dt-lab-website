@@ -371,7 +371,7 @@ export function p33(root){
   /* a two-colour bar showing how the weight splits between the two components */
   function mixbar(host,l1,l2){const bar=el('div');
     bar.style.cssText='display:flex;height:24px;border-radius:6px;overflow:hidden;'+
-      'font-family:var(--mono);font-size:11px;color:var(--ink);margin-top:-4px';
+      'font-family:var(--mono);font-size:11px;color:#fff;margin-top:-4px';
     const s1=el('div'),s2=el('div');
     [[s1,'var(--obs)'],[s2,'var(--fit)']].forEach(z=>{z[0].style.cssText='background:'+z[1]+
       ';display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;transition:width .15s'});

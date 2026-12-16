@@ -52,8 +52,8 @@ const models = [
 ]
 
 const colorStyle = {
-  odd:  { num: 'text-indigo-600 dark:text-indigo-400',   hoverBorder: 'hover:border-indigo-500/40' },
-  even: { num: 'text-indigo-600 dark:text-indigo-400', hoverBorder: 'hover:border-indigo-500/40' },
+  odd:  { num: 'text-indigo-400',   hoverBorder: 'hover:border-indigo-500/40' },
+  even: { num: 'text-indigo-400', hoverBorder: 'hover:border-indigo-500/40' },
 }
 
 const tabBase = 'px-5 py-2.5 rounded-xl text-sm font-semibold border transition-colors'
@@ -107,9 +107,9 @@ function ComputerModels() {
             <div className="p-6">
               <div className="flex items-center gap-3 mb-3">
                 <span className={`flex-shrink-0 text-sm font-mono font-bold ${s.num}`}>[{m.num}]</span>
-                <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{m.title}</h3>
+                <h3 className="font-bold text-white leading-snug">{m.title}</h3>
               </div>
-              <p className="text-sm text-gray-900 dark:text-white leading-relaxed">{m.desc}</p>
+              <p className="text-sm text-white leading-relaxed">{m.desc}</p>
             </div>
           </motion.div>
         )

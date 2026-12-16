@@ -46,9 +46,9 @@ const topics = [
 ]
 
 const colorStyle = {
-  indigo: { bar: 'bg-indigo-500', num: 'text-indigo-600 dark:text-indigo-400' },
-  teal:   { bar: 'bg-indigo-500',   num: 'text-indigo-600 dark:text-indigo-400'   },
-  violet: { bar: 'bg-indigo-500', num: 'text-indigo-600 dark:text-indigo-400' },
+  indigo: { bar: 'bg-indigo-500', num: 'text-indigo-400' },
+  teal:   { bar: 'bg-indigo-500',   num: 'text-indigo-400'   },
+  violet: { bar: 'bg-indigo-500', num: 'text-indigo-400' },
 }
 
 const domains = [
@@ -98,9 +98,9 @@ function PageHeader() {
           </motion.h1>
           <motion.p variants={fadeUp} className="text-gray-600 dark:text-gray-200 text-lg max-w-2xl leading-relaxed">
             Our work spans three interconnected themes,{' '}
-            <span className="text-indigo-600 dark:text-indigo-400 font-medium">modeling</span> complex systems,{' '}
-            <span className="text-indigo-600 dark:text-indigo-400 font-medium">optimizing</span> their operations, and{' '}
-            <span className="text-indigo-600 dark:text-indigo-400 font-medium">calibrating</span> their predictive accuracy,
+            <span className="text-indigo-400 font-medium">modeling</span> complex systems,{' '}
+            <span className="text-indigo-400 font-medium">optimizing</span> their operations, and{' '}
+            <span className="text-indigo-400 font-medium">calibrating</span> their predictive accuracy,
             unified by a statistical model-based digital transformation.
           </motion.p>
         </motion.div>
@@ -141,7 +141,7 @@ export default function ResearchPage() {
                     <ul className="space-y-2">
                       {t.details.map((d, i) => (
                         <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-300">
-                          <span className="flex-shrink-0 font-mono font-bold text-gray-900 dark:text-white">[{i + 1}]</span>
+                          <span className="flex-shrink-0 font-mono font-bold text-white">[{i + 1}]</span>
                           {d}
                         </li>
                       ))}
@@ -178,7 +178,7 @@ export default function ResearchPage() {
                 <motion.div key={d.title} variants={fadeUp} className="flex flex-col gap-3">
                   <div className="bg-gray-50 dark:bg-gray-800/50 rounded-xl px-4 py-2.5 hover:bg-gray-100 dark:hover:bg-gray-800/80 transition-all duration-300">
                     <div className="flex items-center justify-center gap-3">
-                      <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-600 dark:text-indigo-400">[{i + 1}]</span>
+                      <span className="flex-shrink-0 text-sm font-mono font-bold text-indigo-400">[{i + 1}]</span>
                       <h3 className="font-bold text-gray-900 dark:text-white leading-snug">{d.title}</h3>
                     </div>
                   </div>
