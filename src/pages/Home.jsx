@@ -10,7 +10,7 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } }
 function Hero() {
   return (
     <section className="relative flex-1 flex items-center overflow-hidden bg-white dark:bg-gray-950">
-      <div className="absolute inset-0 opacity-[0.07]"
+      <div className="absolute inset-0 opacity-[0.14]"
         style={{
           backgroundImage: 'linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px)',
           backgroundSize: '48px 48px',
@@ -57,12 +57,6 @@ function Hero() {
 function Contact() {
   return (
     <section className="py-10 bg-gradient-to-br from-indigo-600 via-indigo-700 to-teal-700 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10"
-        style={{
-          backgroundImage: 'linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-        }}
-      />
       <div className="relative max-w-3xl mx-auto px-4 text-center">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
           <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl font-bold text-white mb-3">
