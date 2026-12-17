@@ -10,9 +10,12 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } }
 const base = import.meta.env.BASE_URL
 
 // Photos go in public/images/
-// Numbered from oldest (1.jpg) to newest (38.jpg) — bottom of list = 1.jpg
+// Numbered from oldest (1.jpg) to newest (43.png) — bottom of list = 1.jpg
 export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
+  { date: '2026.12', type: 'award', img: '43.png',
+    title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
+    desc: 'Our research was selected as one of the "2026 Top 50 Outstanding Research Achievements" of the Academic Research Support Program by the Ministry of Education, Korea. The award ceremony was held on December 16, 2026, at the National Research Foundation of Korea (NRF) in Daejeon.' },
   { date: '2026.08', type: 'journal', img: '39.png',
     title: 'New paper published in International Journal of Production Research',
     desc: '"Uncertainty-aware simulation optimization for yard template planning in transshipment hubs" has been accepted for publication in International Journal of Production Research. Abstract) Yard template planning (YTP) is commonly applied at transshipment hubs to reduce transportation costs by assigning storage areas for outbound vessels. With recent advances in digital transformation technologies, terminal operators increasingly rely on simulation-based decision-making to address the uncertain nature of port operations. However, high-fidelity container terminal simulations typically require several minutes to hours per run, and YTP involves a high-dimensional and combinatorial design space. To address these challenges, we propose a domain-informed parallel Bayesian optimisation framework. A Gaussian process (GP) surrogate is presented to efficiently approximate the posterior distribution of terminal performance, thereby enhancing an uncertainty-aware balance between exploration and exploitation. We further integrate a large neighbourhood search (LNS) with the surrogate to navigate the combinatorial design space in parallel. Experimental results show that the proposed approach improves average prediction accuracy by 14.89% and 23.42% over two standard GP surrogates and reduces average vehicle travel time by 4.15%, 1.47%, and 3.27% compared with two Bayesian optimisation approaches and the LNS-based simulation optimisation approach, respectively.',
