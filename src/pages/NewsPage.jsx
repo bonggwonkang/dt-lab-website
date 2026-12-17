@@ -15,7 +15,7 @@ export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
   { date: '2026.12', type: 'award', img: '43.jpg',
     title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
-    desc: 'Our research, "A digital twin calibration for an automated material handling system in a semiconductor fab, Journal of Manufacturing Systems, 2025" was selected as one of the 2026 Top 50 Outstanding Research Achievements (one of 20 in Science and Engineering) by the Ministry of Education, Korea, under the Basic Research Program in Science and Engineering (Postdoctoral Fellowship in Korea).',
+    desc: 'Our research, "A digital twin calibration for an automated material handling system in a semiconductor fab, Journal of Manufacturing Systems, 2025" was selected as one of the 2026 Top 50 Outstanding Research Achievements (one of 20 in Science and Engineering) by the Ministry of Education, Korea. This research was supported by the Basic Research Program in Science and Engineering (Postdoctoral Fellowship in Korea).',
     url: 'https://www.sciencedirect.com/science/article/pii/S0278612525001049' },
   { date: '2026.08', type: 'journal', img: '39.png',
     title: 'New paper published in International Journal of Production Research',
