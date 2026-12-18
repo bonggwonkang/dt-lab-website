@@ -111,7 +111,7 @@ export default function MembersPage() {
                 ))}
               </ul>
               <p className="mt-3 pl-6 text-sm text-gray-600 dark:text-gray-200">
-                *방학 기간을 활용하여 연구할 수 있는 학생은 연락주세요(매년 5월 혹은 12월 2차례 모집 중).
+                *방학 기간을 활용하여 연구할 수 있는 학생에 한하여 연락주세요(매년 5월 혹은 12월 2차례 모집 중).
               </p>
             </motion.div>
           </motion.div>
