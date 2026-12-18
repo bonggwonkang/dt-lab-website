@@ -32,22 +32,6 @@ const students = [
     photo: 'member-lee.jpg',
   },
   {
-    name: '강동혁', nameEn: 'Donghyeok Kang',
-    degree: 'Assistant Researcher',
-    color: 'teal',
-    research: 'AI applications',
-    email: 'dhyeok.kang@gmail.com',
-    photo: 'member-kang.jpg',
-  },
-  {
-    name: '정도영', nameEn: 'Do-yeong Jeong',
-    degree: 'Assistant Researcher',
-    color: 'teal',
-    research: 'AI applications',
-    email: '2026111894@kumoh.ac.kr',
-    photo: 'member_jeong.jpg',
-  },
-  {
     name: '유현주', nameEn: 'Hyun-ju You',
     degree: 'Assistant Researcher',
     color: 'teal',
@@ -126,6 +110,9 @@ export default function MembersPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 pl-6 text-sm text-gray-600 dark:text-gray-200">
+                *방학 기간을 활용하여 연구할 수 있는 학생은 연락주세요(매년 5월 혹은 12월 2차례 모집 중).
+              </p>
             </motion.div>
           </motion.div>
         </div>
