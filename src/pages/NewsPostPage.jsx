@@ -4,7 +4,7 @@ import { items, badgeOf, PhotoPlaceholder, NewsList } from './NewsPage'
 
 const base = import.meta.env.BASE_URL
 
-// Photos of one post as an album: arrows, dots and the arrow keys move between them.
+// Photos of one post as an album: moves to the next photo every 2 s; the dots jump to one.
 function PhotoAlbum({ photos, title }) {
   const [idx, setIdx] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -12,13 +12,9 @@ function PhotoAlbum({ photos, title }) {
 
   useEffect(() => {
     if (!many) return
-    const onKey = (e) => {
-      if (e.key === 'ArrowRight') setIdx(i => (i + 1) % photos.length)
-      if (e.key === 'ArrowLeft') setIdx(i => (i - 1 + photos.length) % photos.length)
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [many, photos.length])
+    const t = setTimeout(() => setIdx(i => (i + 1) % photos.length), 2000)
+    return () => clearTimeout(t)
+  }, [many, idx, photos.length])
 
   if (failed && !many) {
     return <div className="aspect-video rounded-xl bg-gray-200 dark:bg-gray-900"><PhotoPlaceholder /></div>
@@ -31,16 +27,6 @@ function PhotoAlbum({ photos, title }) {
         onError={() => setFailed(true)} />
       {many && (
         <>
-          <button type="button" aria-label="Previous photo"
-            onClick={() => setIdx((idx - 1 + photos.length) % photos.length)}
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          <button type="button" aria-label="Next photo"
-            onClick={() => setIdx((idx + 1) % photos.length)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-          </button>
           <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50">
             {photos.map((f, k) => (
               <button key={f} type="button" aria-label={`Photo ${k + 1}`} onClick={() => setIdx(k)}
