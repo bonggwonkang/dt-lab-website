@@ -21,11 +21,11 @@ function PhotoAlbum({ photos, title }) {
   }, [many, photos.length])
 
   if (failed && !many) {
-    return <div className="aspect-video rounded-xl bg-gray-100 dark:bg-gray-800/80"><PhotoPlaceholder /></div>
+    return <div className="aspect-video rounded-xl bg-gray-200 dark:bg-gray-900"><PhotoPlaceholder /></div>
   }
 
   return (
-    <div className="relative rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+    <div className="relative rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-900 flex items-center justify-center">
       <img key={photos[idx]} src={`${base}images/${photos[idx]}`} alt={title}
         className="max-w-full max-h-[80vh] object-contain"
         onError={() => setFailed(true)} />
@@ -78,7 +78,7 @@ export default function NewsPostPage() {
 
   if (!item) {
     return (
-      <section className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
+      <section className="pt-28 pb-16 bg-gray-100 dark:bg-gray-800 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BackLink />
           <p className="mt-6 text-gray-500">This post could not be found.</p>
@@ -93,7 +93,7 @@ export default function NewsPostPage() {
   const older = items[at + 1]
 
   return (
-    <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
+    <article className="pt-28 pb-16 bg-gray-100 dark:bg-gray-800 flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BackLink />
 
