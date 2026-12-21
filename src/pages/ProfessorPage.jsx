@@ -93,6 +93,11 @@ export default function ProfessorPage() {
                     <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
                   </svg>
                 </a>
+                <a href="https://ie.kumoh.ac.kr/ie/index.do?sso=ok" target="_blank" rel="noreferrer"
+                  title="Department of Industrial Engineering, Kumoh National Institute of Technology" aria-label="Department of Industrial Engineering, KIT"
+                  className="h-9 px-2.5 rounded-lg bg-white hover:bg-gray-200 border border-white/20 flex items-center justify-center transition-colors">
+                  <img src={`${import.meta.env.BASE_URL}images/46.png`} alt="KIT" className="h-5 w-auto" />
+                </a>
               </div>
             </motion.div>
 

@@ -27,7 +27,7 @@ function PhotoAlbum({ photos, title }) {
   return (
     <div className="relative rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
       <img key={photos[idx]} src={`${base}images/${photos[idx]}`} alt={title}
-        className="max-w-full max-h-[70vh] object-contain"
+        className="max-w-full max-h-[80vh] object-contain"
         onError={() => setFailed(true)} />
       {many && (
         <>
@@ -79,7 +79,7 @@ export default function NewsPostPage() {
   if (!item) {
     return (
       <section className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BackLink />
           <p className="mt-6 text-gray-500">This post could not be found.</p>
         </div>
@@ -94,7 +94,7 @@ export default function NewsPostPage() {
 
   return (
     <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BackLink />
 
         <header className="mt-6 mb-6">
@@ -102,17 +102,17 @@ export default function NewsPostPage() {
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
             <span className="text-sm text-gray-500 dark:text-gray-400">{item.date}</span>
           </div>
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white leading-snug">{item.title}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-snug">{item.title}</h1>
         </header>
 
         {photos.length > 0 && <PhotoAlbum key={item.slug} photos={photos} title={item.title} />}
 
         <div className="mt-8 space-y-6">
-          {body && <p className="text-base text-gray-700 dark:text-gray-200 leading-relaxed">{body}</p>}
+          {body && <p className="text-lg text-gray-700 dark:text-gray-200 leading-relaxed">{body}</p>}
           {abstract && (
             <div>
               <h2 className="text-sm font-semibold text-indigo-400 mb-2">Abstract</h2>
-              <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{abstract}</p>
+              <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed">{abstract}</p>
             </div>
           )}
           {item.url && (
