@@ -22,8 +22,11 @@ function PhotoAlbum({ photos, title }) {
 
   return (
     <div className="relative rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-900 flex items-center justify-center">
+      {/* Side margins show a blurred copy of the same photo instead of a flat color. */}
+      <img key={`bg-${photos[idx]}`} src={`${base}images/${photos[idx]}`} alt="" aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl brightness-75" />
       <img key={photos[idx]} src={`${base}images/${photos[idx]}`} alt={title}
-        className="max-w-full max-h-[55vh] object-contain"
+        className="relative max-w-full max-h-[55vh] object-contain"
         onError={() => setFailed(true)} />
       {many && (
         <>
