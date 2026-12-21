@@ -210,7 +210,7 @@ function JournalEntry({ num, item, journalColor = 'text-indigo-500 dark:text-ind
         {item.jcr && (
           <>
             {' '}
-            <span className={journalColor}>[JCR {item.jcr}]</span>
+            <span className="text-gray-400">[JCR {item.jcr}]</span>
           </>
         )}
       </p>
