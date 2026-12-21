@@ -88,10 +88,8 @@ export default function ProfessorPage() {
                 <CopyIconButton value="+82-54-478-7665" icon="phone" label="Copy phone number" placement="bottom" buttonClass="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200" />
                 <CopyIconButton value="Global 631, Daehak-ro, Gumi-si, Gyeongsangbuk-do (39177)" icon="location" label="Copy address" placement="bottom" buttonClass="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200" />
                 <a href={scholarUrl} target="_blank" rel="noreferrer" title="Google Scholar" aria-label="Google Scholar"
-                  className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200 hover:text-indigo-400 transition-colors">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
-                  </svg>
+                  className="w-9 h-9 rounded-lg bg-white hover:bg-gray-200 border border-white/20 flex items-center justify-center transition-colors">
+                  <img src={`${import.meta.env.BASE_URL}images/47.png`} alt="Google Scholar" className="w-5 h-5 object-contain" />
                 </a>
                 <a href="https://ie.kumoh.ac.kr/ie/index.do?sso=ok" target="_blank" rel="noreferrer"
                   title="Department of Industrial Engineering, Kumoh National Institute of Technology" aria-label="Department of Industrial Engineering, KIT"
