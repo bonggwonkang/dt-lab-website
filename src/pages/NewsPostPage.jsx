@@ -48,35 +48,24 @@ function splitDesc(desc = '') {
   return { body: desc.slice(0, at).trim(), abstract: desc.slice(at + marker.length).trim() }
 }
 
-// Large round arrow beside the post panel (flat style with a long shadow):
+// Round arrow beside the post panel, in the same tone as the type labels:
 // left goes to the newer post, right to the older one.
-const ARROW = {
-  left: '48,27 28,27 28,17 13,32 28,47 28,37 48,37',
-  right: '16,27 36,27 36,17 51,32 36,47 36,37 16,37',
-}
-const SHADOW_STEPS = Array.from({ length: 40 }, (_, k) => k + 1)
-
 function SideArrow({ side, to }) {
   const pos = side === 'left' ? 'right-full mr-6' : 'left-full ml-6'
-  const base = `hidden lg:block absolute top-56 ${pos} w-16 h-16 rounded-full transition-transform`
-  const clipId = `arrow-clip-${side}`
+  const base = `hidden lg:flex absolute top-56 ${pos} w-14 h-14 rounded-full items-center justify-center border transition-colors`
+  const d = side === 'left' ? 'M19 12H5m0 0l6-6m-6 6l6 6' : 'M5 12h14m0 0l-6-6m6 6l-6 6'
   const svg = (
-    <svg viewBox="0 0 64 64" className="w-full h-full">
-      <defs><clipPath id={clipId}><circle cx="32" cy="32" r="32" /></clipPath></defs>
-      <circle cx="32" cy="32" r="32" className={to ? 'fill-indigo-600' : 'fill-gray-700'} />
-      <g clipPath={`url(#${clipId})`} className={to ? 'fill-indigo-800' : 'fill-gray-800'}>
-        {SHADOW_STEPS.map(k => <polygon key={k} points={ARROW[side]} transform={`translate(${k} ${k})`} />)}
-      </g>
-      <polygon points={ARROW[side]} className={to ? 'fill-white' : 'fill-gray-500'} />
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d={d} />
     </svg>
   )
   if (!to) {
-    return <span aria-hidden="true" className={`${base} opacity-40`}>{svg}</span>
+    return <span aria-hidden="true" className={`${base} border-white/5 text-white/15`}>{svg}</span>
   }
   return (
     <Link to={`/news/${to.slug}`} title={to.title}
       aria-label={side === 'left' ? `Newer post: ${to.title}` : `Older post: ${to.title}`}
-      className={`${base} shadow-lg hover:scale-105 hover:brightness-110`}>
+      className={`${base} bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border-indigo-200 dark:border-indigo-800/50 dark:hover:bg-indigo-900/60 dark:hover:border-indigo-600 dark:hover:text-indigo-300`}>
       {svg}
     </Link>
   )
