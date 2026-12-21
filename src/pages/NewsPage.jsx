@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -166,6 +166,19 @@ export const items = [
     url: 'https://link.springer.com/chapter/10.1007/978-3-030-44783-0_6' },
 ]
 
+// Each item gets a stable URL slug for its own post page: an explicit `id`, or date + title.
+const slugify = str => str.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+{
+  const seen = new Set()
+  for (const it of items) {
+    let slug = it.id || `${it.date.slice(0, 7).replace('.', '-')}-${slugify(it.title)}`.slice(0, 90).replace(/-+$/, '')
+    let k = 2
+    while (seen.has(slug)) slug = `${it.id || slug}-${k++}`
+    seen.add(slug)
+    it.slug = slug
+  }
+}
+
 // Label colors per news type; shown at half opacity so they stay quiet.
 export const typeStyle = {
   journal:       { dot: 'bg-indigo-500',  badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50'  },
@@ -187,7 +200,7 @@ function groupByYear(list) {
   return { grouped: acc, years: Object.keys(acc).sort((a, b) => b - a) }
 }
 
-function PhotoPlaceholder({ small = false }) {
+export function PhotoPlaceholder({ small = false }) {
   return (
     <div className="w-full h-full flex flex-col items-center justify-center gap-2">
       <svg className={`${small ? 'w-5 h-5' : 'w-10 h-10'} text-gray-400 dark:text-gray-700`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -199,118 +212,15 @@ function PhotoPlaceholder({ small = false }) {
   )
 }
 
-function renderDesc(desc) {
-  if (!desc) return null
-  const marker = 'Abstract)'
-  const idx = desc.indexOf(marker)
-  if (idx === -1) {
-    return <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{desc}</p>
-  }
-  const before = desc.slice(0, idx).trim()
-  return before ? <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{before}</p> : null
-}
-
-export function NewsModal({ item, onClose }) {
-  const [imgFailed, setImgFailed] = useState(false)
-  const [idx, setIdx] = useState(0)
-  const photos = item.img ? [item.img, ...(item.imgs || [])] : []
-  const showImg = item.img && !imgFailed
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') onClose()
-      if (photos.length > 1 && e.key === 'ArrowRight') setIdx(i => (i + 1) % photos.length)
-      if (photos.length > 1 && e.key === 'ArrowLeft') setIdx(i => (i - 1 + photos.length) % photos.length)
-    }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose, photos.length])
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-      onClick={onClose}
-    >
-      <div
-        className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200 dark:border-white/10 shadow-2xl"
-        onClick={e => e.stopPropagation()}
-      >
-        {showImg && (
-          <div className="relative bg-gray-100 dark:bg-gray-800 overflow-hidden rounded-t-2xl flex items-center justify-center">
-            <img
-              key={photos[idx]}
-              src={`${base}images/${photos[idx]}`}
-              alt={item.title}
-              className="max-w-full max-h-[55vh] object-contain"
-              onError={() => photos.length === 1 && setImgFailed(true)}
-            />
-            {photos.length > 1 && (
-              <>
-                <button type="button" aria-label="Previous photo"
-                  onClick={() => setIdx((idx - 1 + photos.length) % photos.length)}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-                </button>
-                <button type="button" aria-label="Next photo"
-                  onClick={() => setIdx((idx + 1) % photos.length)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                </button>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50">
-                  {photos.map((f, k) => (
-                    <button key={f} type="button" aria-label={`Photo ${k + 1}`} onClick={() => setIdx(k)}
-                      className={`h-1.5 rounded-full transition-all ${k === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`} />
-                  ))}
-                  <span className="ml-1 text-[10px] text-white/80">{idx + 1}/{photos.length}</span>
-                </div>
-              </>
-            )}
-          </div>
-        )}
-        {!showImg && item.img && (
-          <div className="aspect-video bg-gray-100 dark:bg-gray-800/80 rounded-t-2xl">
-            <PhotoPlaceholder />
-          </div>
-        )}
-
-        <div className="p-6">
-          <div className="flex justify-between items-start mb-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>
-                {item.type}
-              </span>
-              <span className="text-sm text-gray-500 dark:text-white">{item.date}</span>
-            </div>
-            <button
-              onClick={onClose}
-              className="text-gray-500 hover:text-gray-900 dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/15 rounded-full p-1.5 transition-colors flex-shrink-0 ml-4"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <h2 className="font-bold text-gray-700 dark:text-gray-300 text-base leading-snug mb-4">{item.title}</h2>
-
-          {renderDesc(item.desc)}
-        </div>
-      </div>
-    </div>
-  )
-}
+const MotionLink = motion(Link)
 
 // One news item as a compact list row: small thumbnail, label and date, title.
-function NewsRow({ item, onOpen }) {
+function NewsRow({ item }) {
   const [imgFailed, setImgFailed] = useState(false)
   const showImg = item.img && !imgFailed
 
   return (
-    <motion.button type="button" variants={fadeUp} onClick={() => onOpen(item)}
+    <MotionLink to={`/news/${item.slug}`} variants={fadeUp}
       className="w-full text-left flex items-center gap-4 py-3 group">
       <div className="w-24 aspect-video flex-shrink-0 rounded-md overflow-hidden bg-gray-100 dark:bg-gray-800">
         {showImg ? (
@@ -334,7 +244,7 @@ function NewsRow({ item, onOpen }) {
           {item.title}
         </p>
       </div>
-    </motion.button>
+    </MotionLink>
   )
 }
 
@@ -353,27 +263,13 @@ function PageHeader() {
   )
 }
 
-const badgeOf = type => `${(typeStyle[type] || typeStyle.journal).badge} opacity-50`
+export const badgeOf = type => `${(typeStyle[type] || typeStyle.journal).badge} opacity-50`
 
 export default function NewsPage() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const linkedId = searchParams.get('item')
-  const [selectedItem, setSelectedItem] = useState(() => items.find(it => it.id && it.id === linkedId) || null)
-  useEffect(() => {
-    const found = items.find(it => it.id && it.id === linkedId)
-    if (found) setSelectedItem(found)
-  }, [linkedId])
-  const closeModal = () => {
-    setSelectedItem(null)
-    if (linkedId) setSearchParams({}, { replace: true })
-  }
   const { grouped, years } = groupByYear(items)
 
   return (
     <>
-      {selectedItem && (
-        <NewsModal item={selectedItem} onClose={closeModal} />
-      )}
       <PageHeader />
 
       <section className="pt-6 pb-12 bg-gray-50 dark:bg-gray-900">
@@ -393,7 +289,7 @@ export default function NewsPage() {
 
                 <div className="divide-y divide-gray-200 dark:divide-white/5">
                   {grouped[year].map((p, i) => (
-                    <NewsRow key={i} item={p} onOpen={setSelectedItem} />
+                    <NewsRow key={p.slug} item={p} />
                   ))}
                 </div>
               </motion.div>

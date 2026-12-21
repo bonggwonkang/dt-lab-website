@@ -148,7 +148,7 @@ export default function MembersPage() {
                             <ol className="space-y-1.5">
                               {s.outcomes.map((o, i) => (
                                 <li key={i}>
-                                  <Link to={`/news?item=${o.news}`} className="group flex items-start gap-2 hover:text-indigo-400 transition-colors">
+                                  <Link to={`/news/${o.news}`} className="group flex items-start gap-2 hover:text-indigo-400 transition-colors">
                                     <span className="font-mono text-gray-400 flex-shrink-0">[{i + 1}]</span>
                                     <span>{o.text}</span>
                                   </Link>

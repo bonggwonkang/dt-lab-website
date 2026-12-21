@@ -33,10 +33,7 @@ const reviewJournals = [
   'Technometrics',
 ]
 
-const links = [
-  { label: 'Google Scholar', url: 'https://scholar.google.com/citations?user=QLqVgY0AAAAJ&hl=ko' },
-  { label: 'ResearchGate',   url: 'https://www.researchgate.net/profile/Bonggwon-Kang' },
-]
+const scholarUrl = 'https://scholar.google.com/citations?user=QLqVgY0AAAAJ&hl=ko'
 
 function PageHeader() {
   return (
@@ -90,19 +87,12 @@ export default function ProfessorPage() {
                 <CopyIconButton value="kbk@kumoh.ac.kr" icon="email" label="Copy email" placement="bottom" buttonClass="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200" />
                 <CopyIconButton value="+82-54-478-7665" icon="phone" label="Copy phone number" placement="bottom" buttonClass="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200" />
                 <CopyIconButton value="Global 631, Daehak-ro, Gumi-si, Gyeongsangbuk-do (39177)" icon="location" label="Copy address" placement="bottom" buttonClass="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200" />
-              </div>
-
-              <div className="flex flex-wrap gap-2">
-                {links.map(l => (
-                  <a key={l.label} href={l.url} target="_blank" rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-white/10 hover:bg-gray-100 dark:hover:bg-white/20 text-gray-700 dark:text-white text-xs font-medium transition-colors border border-gray-300 dark:border-white/20">
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                    {l.label}
-                  </a>
-                ))}
+                <a href={scholarUrl} target="_blank" rel="noreferrer" title="Google Scholar" aria-label="Google Scholar"
+                  className="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center text-gray-200 hover:text-indigo-400 transition-colors">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" />
+                  </svg>
+                </a>
               </div>
             </motion.div>
 
