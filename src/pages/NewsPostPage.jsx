@@ -48,11 +48,11 @@ function splitDesc(desc = '') {
   return { body: desc.slice(0, at).trim(), abstract: desc.slice(at + marker.length).trim() }
 }
 
-// Round arrow beside the post panel, in the same tone as the type labels:
+// Square arrow beside the post panel, in the same tone as the type labels:
 // left goes to the newer post, right to the older one.
 function SideArrow({ side, to }) {
   const pos = side === 'left' ? 'right-full mr-6' : 'left-full ml-6'
-  const base = `hidden lg:flex absolute top-56 ${pos} w-14 h-14 rounded-full items-center justify-center border transition-colors`
+  const base = `hidden lg:flex absolute top-56 ${pos} w-14 h-14 rounded-xl items-center justify-center border transition-colors`
   const d = side === 'left' ? 'M19 12H5m0 0l6-6m-6 6l6 6' : 'M5 12h14m0 0l-6-6m6 6l-6 6'
   const svg = (
     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
