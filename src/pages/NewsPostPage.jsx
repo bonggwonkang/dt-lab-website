@@ -5,11 +5,9 @@ import { items, PhotoPlaceholder, NewsList } from './NewsPage'
 const base = import.meta.env.BASE_URL
 
 // Photos of one post as an album: moves to the next photo every 2 s; the dots jump to one.
-// Every photo fills the same fixed-height frame edge to edge (cropped, no side margins).
 function PhotoAlbum({ photos, title }) {
   const [idx, setIdx] = useState(0)
   const [failed, setFailed] = useState(false)
-  const [tall, setTall] = useState(false) // portrait images (e.g. paper pages) keep their top
   const many = photos.length > 1
 
   useEffect(() => {
@@ -19,14 +17,13 @@ function PhotoAlbum({ photos, title }) {
   }, [many, idx, photos.length])
 
   if (failed && !many) {
-    return <div className="w-full h-[26rem] rounded-xl bg-gray-200 dark:bg-gray-900"><PhotoPlaceholder /></div>
+    return <div className="aspect-video rounded-xl bg-gray-200 dark:bg-gray-900"><PhotoPlaceholder /></div>
   }
 
   return (
-    <div className="relative w-full h-[26rem] rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-900">
+    <div className="relative rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-900 flex items-center justify-center">
       <img key={photos[idx]} src={`${base}images/${photos[idx]}`} alt={title}
-        className={`w-full h-full object-cover ${tall ? 'object-top' : 'object-center'}`}
-        onLoad={e => setTall(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
+        className="max-w-full max-h-[55vh] object-contain"
         onError={() => setFailed(true)} />
       {many && (
         <>
