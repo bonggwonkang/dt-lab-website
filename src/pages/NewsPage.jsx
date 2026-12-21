@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL
 export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
   { id: 'ieie-2026-poster', date: '2026.12.21', type: 'conference', img: '44.jpg', imgs: ['45.jpg'],
-    title: 'Seungbin Lee presented a poster at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (IEIE)',
+    title: 'Poster presentation at the 2026 IEIE Conference by Seungbin Lee',
     desc: 'Seungbin Lee (Combined BS/MS Researcher) presented a poster titled "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing" at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (IEIE), held at Kyungpook National University, Daegu, Korea.' },
   { date: '2026.12', type: 'award', img: '43.jpg',
     title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
