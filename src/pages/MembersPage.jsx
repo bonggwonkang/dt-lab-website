@@ -1,5 +1,4 @@
-import { useState, useEffect } from 'react'
-import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 
 const fadeUp = {
@@ -33,7 +32,7 @@ const students = [
     email: 'hctoto2005@kumoh.ac.kr',
     photo: 'member-lee.jpg',
     outcomes: [
-      { type: 'Poster', date: '2026.12',
+      { type: 'Poster', date: '2026.12', news: 'ieie-2026-poster',
         text: 'S. Lee, B. Kang, "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing," 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference, Kyungpook National University, Daegu, Korea.' },
     ],
   },
@@ -55,71 +54,18 @@ const students = [
   },
 ]
 
-const studentColorStyle = {
-  teal:   { border: 'hover:border-indigo-500/30',   badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
-  violet: { border: 'hover:border-indigo-500/30', badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
-}
-
-function OutcomesModal({ student, onClose }) {
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
-    }
-  }, [onClose])
-
-  return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={onClose}>
-      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200 dark:border-white/10 shadow-2xl p-6"
-        onClick={e => e.stopPropagation()}>
-        <div className="flex justify-between items-start mb-4">
-          <div>
-            <h2 className="font-bold text-gray-900 dark:text-white text-lg">{student.nameEn} ({student.name})</h2>
-            <p className="text-sm text-indigo-400 mt-0.5">Research Outcomes</p>
-          </div>
-          <button onClick={onClose}
-            className="text-gray-500 hover:text-gray-900 dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/15 rounded-full p-1.5 transition-colors flex-shrink-0 ml-4">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <ol className="space-y-3">
-          {student.outcomes.map((o, i) => (
-            <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-200 leading-relaxed">
-              <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
-              <div>
-                <span className="inline-block mr-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50">
-                  {o.type}
-                </span>
-                <span className="text-xs text-gray-500 mr-2">{o.date}</span>
-                <p className="mt-1">{o.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>,
-    document.body
-  )
-}
-
-function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {
+function StudentPhoto({ file, name }) {
   const base = import.meta.env.BASE_URL
-  const dim  = size === 'lg' ? 'w-24 h-24 text-2xl' : 'w-16 h-16 text-sm'
   const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2)
   return (
-    <div className={`${dim} rounded-full overflow-hidden bg-gray-300 dark:bg-gray-700 flex items-center justify-center font-bold text-indigo-400 ring-4 ring-gray-200 dark:ring-gray-800 shadow-lg flex-shrink-0`}>
+    <div className="w-28 h-36 rounded-lg overflow-hidden bg-gray-300 dark:bg-gray-800 flex items-center justify-center font-bold text-indigo-400 flex-shrink-0">
       <img
         src={`${base}images/${file}`}
         alt={name}
-        className={`w-full h-full object-cover ${objectPos}`}
+        className="w-full h-full object-cover object-top"
         onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex' }}
       />
-      <span className="w-full h-full items-center justify-center hidden text-inherit">{initials}</span>
+      <span className="w-full h-full items-center justify-center hidden">{initials}</span>
     </div>
   )
 }
@@ -140,7 +86,6 @@ function PageHeader() {
 }
 
 export default function MembersPage() {
-  const [openStudent, setOpenStudent] = useState(null)
   return (
     <>
       <PageHeader />
@@ -177,49 +122,75 @@ export default function MembersPage() {
       <section className="py-6 bg-white dark:bg-gray-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-60px' }} variants={stagger}>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="divide-y divide-gray-200 dark:divide-white/10">
               {students.map(s => (
-                <motion.div key={s.name} variants={fadeUp}
-                  onClick={s.outcomes ? () => setOpenStudent(s) : undefined}
-                  className={`bg-transparent rounded-2xl p-6 border border-gray-300 dark:border-white/30 transition-all duration-300 flex flex-col items-center text-center ${studentColorStyle[s.color].border} ${s.outcomes ? 'cursor-pointer hover:border-indigo-400' : ''}`}>
-                  <MemberPhoto file={s.photo} name={s.nameEn} size="md" />
-                  <div className="mt-4">
-                    <h3 className="font-bold text-gray-900 dark:text-white text-base">{s.nameEn} ({s.name})</h3>
-                    <span className={`inline-block mt-2 px-2.5 py-0.5 text-xs font-medium rounded-full border ${studentColorStyle[s.color].badge}`}>
-                      {s.degree}
-                    </span>
-                    <p className="text-sm text-gray-500 dark:text-gray-300 mt-2 leading-relaxed whitespace-pre-line">{s.research}</p>
-                    <a href={`mailto:${s.email}`} onClick={e => e.stopPropagation()}
-                      className="mt-2 inline-block text-xs text-gray-400 hover:text-indigo-400 transition-colors">
-                      {s.email}
-                    </a>
-                    {s.outcomes && (
-                      <p className="mt-2 text-xs font-medium text-indigo-400">Research Outcomes →</p>
-                    )}
+                <motion.div key={s.name} variants={fadeUp} className="flex items-start gap-6 py-6">
+                  <StudentPhoto file={s.photo} name={s.nameEn} />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-bold text-gray-900 dark:text-white text-lg">{s.nameEn} ({s.name})</h3>
+                      <a href={`mailto:${s.email}`} title={s.email} aria-label={`Email ${s.nameEn}`}
+                        className="text-gray-400 hover:text-indigo-400 transition-colors">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                      </a>
+                    </div>
+                    <dl className="mt-2 space-y-1 text-sm">
+                      <div className="flex gap-2">
+                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Position</dt>
+                        <dd className="text-gray-700 dark:text-gray-200">{s.degree}</dd>
+                      </div>
+                      <div className="flex gap-2">
+                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research Interest</dt>
+                        <dd className="text-gray-700 dark:text-gray-200">{s.research.replace(/\n/g, ' ')}</dd>
+                      </div>
+                      <div className="flex gap-2">
+                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research Outcomes</dt>
+                        <dd className="text-gray-700 dark:text-gray-200 min-w-0">
+                          {s.outcomes ? (
+                            <ol className="space-y-1.5">
+                              {s.outcomes.map((o, i) => (
+                                <li key={i}>
+                                  <Link to={`/news?item=${o.news}`} className="group flex items-start gap-2 hover:text-indigo-400 transition-colors">
+                                    <span className="font-mono text-gray-400 flex-shrink-0">[{i + 1}]</span>
+                                    <span>
+                                      <span className="mr-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-950/60 text-indigo-400 border border-indigo-800/50">{o.type}</span>
+                                      {o.text}
+                                    </span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ol>
+                          ) : (
+                            <span className="text-gray-500">–</span>
+                          )}
+                        </dd>
+                      </div>
+                    </dl>
                   </div>
                 </motion.div>
               ))}
 
               {/* Recruiting */}
-              <motion.div variants={fadeUp}
-                className="bg-transparent rounded-2xl p-6 border-2 border-dashed border-gray-200 dark:border-white/10 hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-center justify-center text-center min-h-[220px]">
-                <div className="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-800 flex items-center justify-center mb-3">
-                  <svg className="w-5 h-5 text-gray-500 dark:text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <motion.div variants={fadeUp} className="flex items-center gap-6 py-6">
+                <div className="w-28 h-36 rounded-lg border-2 border-dashed border-gray-300 dark:border-white/15 flex items-center justify-center flex-shrink-0">
+                  <svg className="w-6 h-6 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
                   </svg>
                 </div>
-                <p className="text-sm font-semibold text-gray-900 dark:text-white">Recruiting</p>
-                <p className="text-xs text-gray-400 mt-1 max-w-[140px]">Motivated students welcome.</p>
-                <a href="mailto:kbk@kumoh.ac.kr"
-                  className="mt-3 text-xs text-indigo-400 font-medium hover:underline">
-                  kbk@kumoh.ac.kr
-                </a>
+                <div>
+                  <p className="font-bold text-gray-900 dark:text-white text-lg">Recruiting</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Motivated students welcome.</p>
+                  <a href="mailto:kbk@kumoh.ac.kr" className="mt-1 inline-block text-sm text-indigo-400 font-medium hover:underline">
+                    kbk@kumoh.ac.kr
+                  </a>
+                </div>
               </motion.div>
             </div>
           </motion.div>
         </div>
       </section>
-      {openStudent && <OutcomesModal student={openStudent} onClose={() => setOpenStudent(null)} />}
     </>
   )
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import { useSearchParams } from 'react-router-dom'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -13,9 +14,9 @@ const base = import.meta.env.BASE_URL
 // Numbered from oldest (1.jpg) to newest (45.jpg) — bottom of list = 1.jpg
 export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
-  { date: '2026.12.21', type: 'conference', img: '44.jpg', imgs: ['45.jpg'],
-    title: 'Poster presentation at the 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference',
-    desc: 'Seungbin Lee presented a poster titled "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing" at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (IEIE), held at Kyungpook National University, Daegu, Korea.' },
+  { id: 'ieie-2026-poster', date: '2026.12.21', type: 'conference', img: '44.jpg', imgs: ['45.jpg'],
+    title: 'Seungbin Lee presented a poster at the 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference',
+    desc: 'Seungbin Lee (Combined BS/MS Researcher) presented a poster titled "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing" at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (IEIE), held at Kyungpook National University, Daegu, Korea.' },
   { date: '2026.12', type: 'award', img: '43.jpg',
     title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
     desc: 'Our research, "A digital twin calibration for an automated material handling system in a semiconductor fab, Journal of Manufacturing Systems, 2025" was selected as one of the 2026 Top 50 Outstanding Research Achievements (one of 20 in Science and Engineering) by the Ministry of Education, Korea. This research was supported by the Basic Research Program in Science and Engineering (Postdoctoral Fellowship in Korea).',
@@ -211,17 +212,23 @@ function renderDesc(desc) {
 
 export function NewsModal({ item, onClose }) {
   const [imgFailed, setImgFailed] = useState(false)
+  const [idx, setIdx] = useState(0)
+  const photos = item.img ? [item.img, ...(item.imgs || [])] : []
   const showImg = item.img && !imgFailed
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+      if (photos.length > 1 && e.key === 'ArrowRight') setIdx(i => (i + 1) % photos.length)
+      if (photos.length > 1 && e.key === 'ArrowLeft') setIdx(i => (i - 1 + photos.length) % photos.length)
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
     }
-  }, [onClose])
+  }, [onClose, photos.length])
 
   return (
     <div
@@ -233,20 +240,37 @@ export function NewsModal({ item, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         {showImg && (
-          <div className="bg-gray-100 dark:bg-gray-800 overflow-hidden rounded-t-2xl flex flex-col items-center justify-center">
+          <div className="relative bg-gray-100 dark:bg-gray-800 overflow-hidden rounded-t-2xl flex items-center justify-center">
             <img
-              src={`${base}images/${item.img}`}
+              key={photos[idx]}
+              src={`${base}images/${photos[idx]}`}
               alt={item.title}
               className="max-w-full max-h-[55vh] object-contain"
-              onError={() => setImgFailed(true)}
+              onError={() => photos.length === 1 && setImgFailed(true)}
             />
+            {photos.length > 1 && (
+              <>
+                <button type="button" aria-label="Previous photo"
+                  onClick={() => setIdx((idx - 1 + photos.length) % photos.length)}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button type="button" aria-label="Next photo"
+                  onClick={() => setIdx((idx + 1) % photos.length)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center transition-colors">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                </button>
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/50">
+                  {photos.map((f, k) => (
+                    <button key={f} type="button" aria-label={`Photo ${k + 1}`} onClick={() => setIdx(k)}
+                      className={`h-1.5 rounded-full transition-all ${k === idx ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`} />
+                  ))}
+                  <span className="ml-1 text-[10px] text-white/80">{idx + 1}/{photos.length}</span>
+                </div>
+              </>
+            )}
           </div>
         )}
-        {(item.imgs || []).map(f => (
-          <div key={f} className="bg-gray-100 dark:bg-gray-800 overflow-hidden flex items-center justify-center border-t border-gray-200 dark:border-white/10">
-            <img src={`${base}images/${f}`} alt={item.title} className="max-w-full max-h-[55vh] object-contain" />
-          </div>
-        ))}
         {!showImg && item.img && (
           <div className="aspect-video bg-gray-100 dark:bg-gray-800/80 rounded-t-2xl">
             <PhotoPlaceholder />
@@ -332,13 +356,23 @@ function PageHeader() {
 const badgeOf = type => `${(typeStyle[type] || typeStyle.journal).badge} opacity-50`
 
 export default function NewsPage() {
-  const [selectedItem, setSelectedItem] = useState(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedId = searchParams.get('item')
+  const [selectedItem, setSelectedItem] = useState(() => items.find(it => it.id && it.id === linkedId) || null)
+  useEffect(() => {
+    const found = items.find(it => it.id && it.id === linkedId)
+    if (found) setSelectedItem(found)
+  }, [linkedId])
+  const closeModal = () => {
+    setSelectedItem(null)
+    if (linkedId) setSearchParams({}, { replace: true })
+  }
   const { grouped, years } = groupByYear(items)
 
   return (
     <>
       {selectedItem && (
-        <NewsModal item={selectedItem} onClose={() => setSelectedItem(null)} />
+        <NewsModal item={selectedItem} onClose={closeModal} />
       )}
       <PageHeader />
 
