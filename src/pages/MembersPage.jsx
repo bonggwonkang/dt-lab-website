@@ -1,3 +1,5 @@
+import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 
 const fadeUp = {
@@ -30,6 +32,10 @@ const students = [
     research: 'Mathematical modeling of digital twin-based operational planning',
     email: 'hctoto2005@kumoh.ac.kr',
     photo: 'member-lee.jpg',
+    outcomes: [
+      { type: 'Poster', date: '2026.12',
+        text: 'S. Lee, B. Kang, "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing," 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference, Kyungpook National University, Daegu, Korea.' },
+    ],
   },
   {
     name: '유현주', nameEn: 'Hyun-ju You',
@@ -52,6 +58,53 @@ const students = [
 const studentColorStyle = {
   teal:   { border: 'hover:border-indigo-500/30',   badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
   violet: { border: 'hover:border-indigo-500/30', badge: 'bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/60' },
+}
+
+function OutcomesModal({ student, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => { if (e.key === 'Escape') onClose() }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [onClose])
+
+  return createPortal(
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="bg-white dark:bg-gray-900 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-200 dark:border-white/10 shadow-2xl p-6"
+        onClick={e => e.stopPropagation()}>
+        <div className="flex justify-between items-start mb-4">
+          <div>
+            <h2 className="font-bold text-gray-900 dark:text-white text-lg">{student.nameEn} ({student.name})</h2>
+            <p className="text-sm text-indigo-400 mt-0.5">Research Outcomes</p>
+          </div>
+          <button onClick={onClose}
+            className="text-gray-500 hover:text-gray-900 dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/15 rounded-full p-1.5 transition-colors flex-shrink-0 ml-4">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <ol className="space-y-3">
+          {student.outcomes.map((o, i) => (
+            <li key={i} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-200 leading-relaxed">
+              <span className="font-mono font-bold text-white flex-shrink-0">[{i + 1}]</span>
+              <div>
+                <span className="inline-block mr-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800/50">
+                  {o.type}
+                </span>
+                <span className="text-xs text-gray-500 mr-2">{o.date}</span>
+                <p className="mt-1">{o.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>,
+    document.body
+  )
 }
 
 function MemberPhoto({ file, name, size = 'lg', objectPos = 'object-center' }) {
@@ -87,6 +140,7 @@ function PageHeader() {
 }
 
 export default function MembersPage() {
+  const [openStudent, setOpenStudent] = useState(null)
   return (
     <>
       <PageHeader />
@@ -126,7 +180,8 @@ export default function MembersPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {students.map(s => (
                 <motion.div key={s.name} variants={fadeUp}
-                  className={`bg-transparent rounded-2xl p-6 border border-gray-300 dark:border-white/30 transition-all duration-300 flex flex-col items-center text-center ${studentColorStyle[s.color].border}`}>
+                  onClick={s.outcomes ? () => setOpenStudent(s) : undefined}
+                  className={`bg-transparent rounded-2xl p-6 border border-gray-300 dark:border-white/30 transition-all duration-300 flex flex-col items-center text-center ${studentColorStyle[s.color].border} ${s.outcomes ? 'cursor-pointer hover:border-indigo-400' : ''}`}>
                   <MemberPhoto file={s.photo} name={s.nameEn} size="md" />
                   <div className="mt-4">
                     <h3 className="font-bold text-gray-900 dark:text-white text-base">{s.nameEn} ({s.name})</h3>
@@ -134,10 +189,13 @@ export default function MembersPage() {
                       {s.degree}
                     </span>
                     <p className="text-sm text-gray-500 dark:text-gray-300 mt-2 leading-relaxed whitespace-pre-line">{s.research}</p>
-                    <a href={`mailto:${s.email}`}
+                    <a href={`mailto:${s.email}`} onClick={e => e.stopPropagation()}
                       className="mt-2 inline-block text-xs text-gray-400 hover:text-indigo-400 transition-colors">
                       {s.email}
                     </a>
+                    {s.outcomes && (
+                      <p className="mt-2 text-xs font-medium text-indigo-400">Research Outcomes →</p>
+                    )}
                   </div>
                 </motion.div>
               ))}
@@ -161,6 +219,7 @@ export default function MembersPage() {
           </motion.div>
         </div>
       </section>
+      {openStudent && <OutcomesModal student={openStudent} onClose={() => setOpenStudent(null)} />}
     </>
   )
 }

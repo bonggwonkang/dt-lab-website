@@ -10,9 +10,12 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } }
 const base = import.meta.env.BASE_URL
 
 // Photos go in public/images/
-// Numbered from oldest (1.jpg) to newest (43.jpg) — bottom of list = 1.jpg
+// Numbered from oldest (1.jpg) to newest (45.jpg) — bottom of list = 1.jpg
 export const items = [
   // ── 2026 ────────────────────────────────────────────────────────────────
+  { date: '2026.12.21', type: 'conference', img: '44.jpg', imgs: ['45.jpg'],
+    title: 'Poster presentation at the 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference',
+    desc: 'Seungbin Lee presented a poster titled "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing" at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (IEIE), held at Kyungpook National University, Daegu, Korea.' },
   { date: '2026.12', type: 'award', img: '43.jpg',
     title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
     desc: 'Our research, "A digital twin calibration for an automated material handling system in a semiconductor fab, Journal of Manufacturing Systems, 2025" was selected as one of the 2026 Top 50 Outstanding Research Achievements (one of 20 in Science and Engineering) by the Ministry of Education, Korea. This research was supported by the Basic Research Program in Science and Engineering (Postdoctoral Fellowship in Korea).',
@@ -230,7 +233,7 @@ export function NewsModal({ item, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         {showImg && (
-          <div className="bg-gray-100 dark:bg-gray-800 overflow-hidden rounded-t-2xl flex items-center justify-center">
+          <div className="bg-gray-100 dark:bg-gray-800 overflow-hidden rounded-t-2xl flex flex-col items-center justify-center">
             <img
               src={`${base}images/${item.img}`}
               alt={item.title}
@@ -239,6 +242,11 @@ export function NewsModal({ item, onClose }) {
             />
           </div>
         )}
+        {(item.imgs || []).map(f => (
+          <div key={f} className="bg-gray-100 dark:bg-gray-800 overflow-hidden flex items-center justify-center border-t border-gray-200 dark:border-white/10">
+            <img src={`${base}images/${f}`} alt={item.title} className="max-w-full max-h-[55vh] object-contain" />
+          </div>
+        ))}
         {!showImg && item.img && (
           <div className="aspect-video bg-gray-100 dark:bg-gray-800/80 rounded-t-2xl">
             <PhotoPlaceholder />
