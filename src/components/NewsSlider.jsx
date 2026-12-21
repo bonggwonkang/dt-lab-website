@@ -5,7 +5,7 @@ import { items, typeStyle } from '../pages/NewsPage'
 
 const base = import.meta.env.BASE_URL
 const COUNT = 6 // latest news items shown on the home page
-const INTERVAL = 4500 // ms per slide
+const INTERVAL = 3000 // ms per slide
 
 const latest = items.slice(0, COUNT)
 
