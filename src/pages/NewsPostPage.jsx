@@ -62,12 +62,70 @@ function splitDesc(desc = '') {
   return { body: desc.slice(0, at).trim(), abstract: desc.slice(at + marker.length).trim() }
 }
 
-function BackLink() {
+const ArrowLeft = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+)
+const ArrowRight = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+)
+const ListIcon = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
+)
+
+// Top of the post: a back button and a breadcrumb.
+function BackLink({ title }) {
   return (
-    <Link to="/news" className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-indigo-400 transition-colors">
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-      News
-    </Link>
+    <div className="flex items-center gap-4">
+      <Link to="/news"
+        className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-gray-300 dark:border-white/20 bg-white dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-sm font-medium text-gray-700 dark:text-gray-100 transition-colors">
+        <ArrowLeft />
+        Back to News
+      </Link>
+      {title && (
+        <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-2 min-w-0 text-sm text-gray-500">
+          <Link to="/news" className="hover:text-indigo-400 transition-colors">News</Link>
+          <span aria-hidden="true">/</span>
+          <span className="truncate text-gray-400">{title}</span>
+        </nav>
+      )}
+    </div>
+  )
+}
+
+// Bottom of the post: previous / next posts and a button back to the list.
+function PostNav({ older, newer }) {
+  const card = 'group flex items-center gap-4 h-full min-h-[5.5rem] px-5 py-4 rounded-xl border border-gray-300 dark:border-white/15 bg-white dark:bg-gray-900/60 hover:border-indigo-400 dark:hover:border-indigo-400/70 transition-colors'
+  const empty = 'flex items-center justify-center h-full min-h-[5.5rem] px-5 py-4 rounded-xl border border-dashed border-gray-300 dark:border-white/10 text-sm text-gray-500'
+  return (
+    <nav aria-label="Post navigation" className="mt-12 pt-8 border-t border-gray-200 dark:border-white/10">
+      <div className="grid md:grid-cols-2 gap-4">
+        {older ? (
+          <Link to={`/news/${older.slug}`} className={card}>
+            <span className="flex-shrink-0 w-9 h-9 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-500 dark:text-gray-300 group-hover:text-indigo-400 group-hover:border-indigo-400 transition-colors"><ArrowLeft /></span>
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-gray-500">Previous post · {older.date}</span>
+              <span className="block mt-1 text-sm font-medium text-gray-800 dark:text-gray-100 group-hover:text-indigo-400 transition-colors line-clamp-2">{older.title}</span>
+            </span>
+          </Link>
+        ) : <div className={empty}>This is the first post.</div>}
+        {newer ? (
+          <Link to={`/news/${newer.slug}`} className={`${card} md:flex-row-reverse md:text-right`}>
+            <span className="flex-shrink-0 w-9 h-9 rounded-full border border-gray-300 dark:border-white/20 flex items-center justify-center text-gray-500 dark:text-gray-300 group-hover:text-indigo-400 group-hover:border-indigo-400 transition-colors"><ArrowRight /></span>
+            <span className="min-w-0">
+              <span className="block text-xs font-semibold uppercase tracking-wider text-gray-500">Next post · {newer.date}</span>
+              <span className="block mt-1 text-sm font-medium text-gray-800 dark:text-gray-100 group-hover:text-indigo-400 transition-colors line-clamp-2">{newer.title}</span>
+            </span>
+          </Link>
+        ) : <div className={empty}>This is the latest post.</div>}
+      </div>
+      <div className="mt-6 flex justify-center">
+        <Link to="/news"
+          className="inline-flex items-center gap-2 h-10 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white transition-colors">
+          <ListIcon />
+          View all news
+        </Link>
+      </div>
+    </nav>
   )
 }
 
@@ -95,9 +153,9 @@ export default function NewsPostPage() {
   return (
     <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <BackLink />
+        <BackLink title={item.title} />
 
-        <div className="mt-4 rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
+        <div className="mt-5 rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
         <header className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
@@ -118,33 +176,16 @@ export default function NewsPostPage() {
           )}
           {item.url && (
             <a href={item.url} target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors border border-white/20">
+              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-gray-300 dark:border-white/20 bg-white dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-sm font-medium text-gray-700 dark:text-gray-100 transition-colors">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
-              Link
+              View original
             </a>
           )}
         </div>
 
-        <nav className="mt-12 pt-6 border-t border-gray-200 dark:border-white/10 grid sm:grid-cols-2 gap-4 text-sm">
-          <div>
-            {older && (
-              <Link to={`/news/${older.slug}`} className="group block">
-                <span className="text-xs text-gray-500">← Previous</span>
-                <p className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-400 transition-colors line-clamp-2">{older.title}</p>
-              </Link>
-            )}
-          </div>
-          <div className="sm:text-right">
-            {newer && (
-              <Link to={`/news/${newer.slug}`} className="group block">
-                <span className="text-xs text-gray-500">Next →</span>
-                <p className="text-gray-600 dark:text-gray-300 group-hover:text-indigo-400 transition-colors line-clamp-2">{newer.title}</p>
-              </Link>
-            )}
-          </div>
-        </nav>
+        <PostNav older={older} newer={newer} />
         </div>
       </div>
     </article>
