@@ -27,7 +27,7 @@ function PhotoAlbum({ photos, title }) {
   return (
     <div className="relative rounded-xl overflow-hidden bg-gray-200 dark:bg-gray-900 flex items-center justify-center">
       <img key={photos[idx]} src={`${base}images/${photos[idx]}`} alt={title}
-        className="max-w-full max-h-[80vh] object-contain"
+        className="max-w-full max-h-[55vh] object-contain"
         onError={() => setFailed(true)} />
       {many && (
         <>
@@ -84,7 +84,7 @@ export default function NewsPostPage() {
   return (
     <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
+        <div className="max-w-[54rem] mx-auto rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
         <header className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
