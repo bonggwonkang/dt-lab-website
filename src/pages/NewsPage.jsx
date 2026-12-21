@@ -215,7 +215,7 @@ export function PhotoPlaceholder({ small = false }) {
 const MotionLink = motion(Link)
 
 // One news item as a compact list row: small thumbnail, label and date, title.
-function NewsRow({ item }) {
+function NewsRow({ item, current = false }) {
   const [imgFailed, setImgFailed] = useState(false)
   const showImg = item.img && !imgFailed
 
@@ -240,7 +240,7 @@ function NewsRow({ item }) {
           <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
           <span className="text-xs text-gray-500">{item.date}</span>
         </div>
-        <p className="text-sm text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200 transition-colors leading-snug line-clamp-2">
+        <p className={`text-sm transition-colors leading-snug line-clamp-2 ${current ? 'font-semibold text-indigo-400' : 'text-gray-600 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-gray-200'}`}>
           {item.title}
         </p>
       </div>
@@ -265,36 +265,40 @@ function PageHeader() {
 
 export const badgeOf = type => `${(typeStyle[type] || typeStyle.journal).badge} opacity-50`
 
-export default function NewsPage() {
+// Year sections, each a compact list; `currentSlug` marks the post being read.
+export function NewsList({ currentSlug }) {
   const { grouped, years } = groupByYear(items)
+  return (
+    <div className="space-y-8">
+      {years.map(year => (
+        <motion.div key={year}
+          initial="hidden" animate="visible"
+          variants={stagger}
+        >
+          <motion.div variants={fadeUp} className="flex items-center gap-4 mb-1">
+            <span className="text-xl font-bold text-white">{year}</span>
+            <span className="flex-1 h-px bg-gray-200 dark:bg-white/10" />
+          </motion.div>
 
+          <div className="divide-y divide-gray-200 dark:divide-white/5">
+            {grouped[year].map(p => (
+              <NewsRow key={p.slug} item={p} current={p.slug === currentSlug} />
+            ))}
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  )
+}
+
+export default function NewsPage() {
   return (
     <>
       <PageHeader />
 
       <section className="pt-6 pb-12 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Year sections, each a compact list */}
-          <div className="space-y-8">
-            {years.map(year => (
-              <motion.div key={year}
-                initial="hidden" animate="visible"
-                variants={stagger}
-              >
-                <motion.div variants={fadeUp} className="flex items-center gap-4 mb-1">
-                  <span className="text-xl font-bold text-white">{year}</span>
-                  <span className="flex-1 h-px bg-gray-200 dark:bg-white/10" />
-                </motion.div>
-
-                <div className="divide-y divide-gray-200 dark:divide-white/5">
-                  {grouped[year].map((p, i) => (
-                    <NewsRow key={p.slug} item={p} />
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <NewsList />
         </div>
       </section>
     </>
