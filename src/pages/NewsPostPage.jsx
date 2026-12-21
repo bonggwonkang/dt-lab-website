@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import { items, badgeOf, PhotoPlaceholder, NewsList } from './NewsPage'
 
 const base = import.meta.env.BASE_URL
@@ -62,6 +62,26 @@ function splitDesc(desc = '') {
   return { body: desc.slice(0, at).trim(), abstract: desc.slice(at + marker.length).trim() }
 }
 
+// Large arrow beside the post panel: left goes to the newer post, right to the older one.
+function SideArrow({ side, to }) {
+  const pos = side === 'left' ? 'right-full mr-6' : 'left-full ml-6'
+  const base = `hidden lg:flex absolute top-56 ${pos} w-14 h-14 rounded-full items-center justify-center border transition-colors`
+  const icon = side === 'left'
+    ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+    : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+  const svg = <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{icon}</svg>
+  if (!to) {
+    return <span aria-hidden="true" className={`${base} border-white/5 text-white/15`}>{svg}</span>
+  }
+  return (
+    <Link to={`/news/${to.slug}`} title={to.title}
+      aria-label={side === 'left' ? `Newer post: ${to.title}` : `Older post: ${to.title}`}
+      className={`${base} border-white/20 bg-white/5 text-gray-200 hover:bg-indigo-500/20 hover:border-indigo-400 hover:text-indigo-300`}>
+      {svg}
+    </Link>
+  )
+}
+
 export default function NewsPostPage() {
   const { slug } = useParams()
   const at = items.findIndex(it => it.slug === slug)
@@ -80,11 +100,16 @@ export default function NewsPostPage() {
 
   const photos = item.img ? [item.img, ...(item.imgs || [])] : []
   const { body, abstract } = splitDesc(item.desc)
+  const newer = items[at - 1] // one step up the list
+  const older = items[at + 1] // one step down the list
 
   return (
     <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[54rem] mx-auto rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
+        <div className="relative max-w-[54rem] mx-auto">
+        <SideArrow side="left" to={newer} />
+        <SideArrow side="right" to={older} />
+        <div className="rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
         <header className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
@@ -105,6 +130,7 @@ export default function NewsPostPage() {
           )}
         </div>
 
+        </div>
         </div>
 
         <div className="mt-12">
