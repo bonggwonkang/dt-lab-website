@@ -78,7 +78,7 @@ export default function NewsPostPage() {
 
   if (!item) {
     return (
-      <section className="pt-28 pb-16 bg-gray-100 dark:bg-gray-800 flex-1">
+      <section className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <BackLink />
           <p className="mt-6 text-gray-500">This post could not be found.</p>
@@ -93,11 +93,12 @@ export default function NewsPostPage() {
   const older = items[at + 1]
 
   return (
-    <article className="pt-28 pb-16 bg-gray-100 dark:bg-gray-800 flex-1">
+    <article className="pt-28 pb-16 bg-white dark:bg-gray-950 flex-1">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <BackLink />
 
-        <header className="mt-6 mb-6">
+        <div className="mt-4 rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
+        <header className="mb-6">
           <div className="flex items-center gap-2 mb-3">
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
             <span className="text-sm text-gray-500 dark:text-gray-400">{item.date}</span>
@@ -144,6 +145,7 @@ export default function NewsPostPage() {
             )}
           </div>
         </nav>
+        </div>
       </div>
     </article>
   )
