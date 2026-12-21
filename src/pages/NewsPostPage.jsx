@@ -90,7 +90,7 @@ export default function NewsPostPage() {
             <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
             <span className="text-sm text-gray-500 dark:text-gray-400">{item.date}</span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-snug">{item.title}</h1>
+          <h1 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">{item.title}</h1>
         </header>
 
         {photos.length > 0 && <PhotoAlbum key={item.slug} photos={photos} title={item.title} />}
