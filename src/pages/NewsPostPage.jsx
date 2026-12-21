@@ -96,11 +96,11 @@ export default function NewsPostPage() {
         {photos.length > 0 && <PhotoAlbum key={item.slug} photos={photos} title={item.title} />}
 
         <div className="mt-8 space-y-6">
-          {body && <p className="text-lg text-gray-700 dark:text-gray-200 leading-relaxed">{body}</p>}
+          {body && <p className="text-[15px] text-gray-700 dark:text-gray-200 leading-relaxed">{body}</p>}
           {abstract && (
             <div>
               <h2 className="text-sm font-semibold text-indigo-400 mb-2">Abstract</h2>
-              <p className="text-base text-gray-600 dark:text-gray-300 leading-relaxed">{abstract}</p>
+              <p className="text-[13px] text-gray-600 dark:text-gray-300 leading-relaxed">{abstract}</p>
             </div>
           )}
         </div>
