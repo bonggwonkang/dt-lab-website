@@ -33,7 +33,7 @@ const students = [
     photo: 'member-lee.jpg',
     outcomes: [
       { type: 'Poster', date: '2026.12', news: 'ieie-2026-poster',
-        text: 'S. Lee, B. Kang, "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing," 2026 IEIE Next-Generation AI, Semiconductor and ICT Conference, Kyungpook National University, Daegu, Korea.' },
+        text: 'S. Lee, B. Kang, "Simulation Analysis of a Semiconductor Automated Material Handling System under Dynamic Vehicle Fleet Sizing," 2026 Next-Generation AI, Semiconductor and ICT Conference, The Institute of Electronics and Information Engineers (IEIE), Kyungpook National University, Daegu, Korea.' },
     ],
   },
   {
@@ -139,7 +139,7 @@ export default function MembersPage() {
                     <dl className="mt-2 space-y-1 text-sm">
                       <div className="flex gap-2">
                         <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Position</dt>
-                        <dd className="text-gray-700 dark:text-gray-200">{s.degree}</dd>
+                        <dd className={s.degree === 'Combined BS/MS Researcher' ? 'font-bold text-indigo-400' : 'text-gray-700 dark:text-gray-200'}>{s.degree}</dd>
                       </div>
                       <div className="flex gap-2">
                         <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research Interest</dt>
@@ -154,10 +154,7 @@ export default function MembersPage() {
                                 <li key={i}>
                                   <Link to={`/news?item=${o.news}`} className="group flex items-start gap-2 hover:text-indigo-400 transition-colors">
                                     <span className="font-mono text-gray-400 flex-shrink-0">[{i + 1}]</span>
-                                    <span>
-                                      <span className="mr-1.5 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-950/60 text-indigo-400 border border-indigo-800/50">{o.type}</span>
-                                      {o.text}
-                                    </span>
+                                    <span>{o.text}</span>
                                   </Link>
                                 </li>
                               ))}
