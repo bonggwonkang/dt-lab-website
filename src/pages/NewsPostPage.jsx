@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { items, badgeOf, PhotoPlaceholder, NewsList } from './NewsPage'
+import { items, PhotoPlaceholder, NewsList } from './NewsPage'
 
 const base = import.meta.env.BASE_URL
 
@@ -48,21 +48,35 @@ function splitDesc(desc = '') {
   return { body: desc.slice(0, at).trim(), abstract: desc.slice(at + marker.length).trim() }
 }
 
-// Large arrow beside the post panel: left goes to the newer post, right to the older one.
+// Large round arrow beside the post panel (flat style with a long shadow):
+// left goes to the newer post, right to the older one.
+const ARROW = {
+  left: '48,27 28,27 28,17 13,32 28,47 28,37 48,37',
+  right: '16,27 36,27 36,17 51,32 36,47 36,37 16,37',
+}
+const SHADOW_STEPS = Array.from({ length: 40 }, (_, k) => k + 1)
+
 function SideArrow({ side, to }) {
   const pos = side === 'left' ? 'right-full mr-6' : 'left-full ml-6'
-  const base = `hidden lg:flex absolute top-56 ${pos} w-14 h-14 rounded-full items-center justify-center border transition-colors`
-  const icon = side === 'left'
-    ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-    : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-  const svg = <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">{icon}</svg>
+  const base = `hidden lg:block absolute top-56 ${pos} w-16 h-16 rounded-full transition-transform`
+  const clipId = `arrow-clip-${side}`
+  const svg = (
+    <svg viewBox="0 0 64 64" className="w-full h-full">
+      <defs><clipPath id={clipId}><circle cx="32" cy="32" r="32" /></clipPath></defs>
+      <circle cx="32" cy="32" r="32" className={to ? 'fill-indigo-600' : 'fill-gray-700'} />
+      <g clipPath={`url(#${clipId})`} className={to ? 'fill-indigo-800' : 'fill-gray-800'}>
+        {SHADOW_STEPS.map(k => <polygon key={k} points={ARROW[side]} transform={`translate(${k} ${k})`} />)}
+      </g>
+      <polygon points={ARROW[side]} className={to ? 'fill-white' : 'fill-gray-500'} />
+    </svg>
+  )
   if (!to) {
-    return <span aria-hidden="true" className={`${base} border-white/5 text-white/15`}>{svg}</span>
+    return <span aria-hidden="true" className={`${base} opacity-40`}>{svg}</span>
   }
   return (
     <Link to={`/news/${to.slug}`} title={to.title}
       aria-label={side === 'left' ? `Newer post: ${to.title}` : `Older post: ${to.title}`}
-      className={`${base} border-white/20 bg-white/5 text-gray-200 hover:bg-indigo-500/20 hover:border-indigo-400 hover:text-indigo-300`}>
+      className={`${base} shadow-lg hover:scale-105 hover:brightness-110`}>
       {svg}
     </Link>
   )
@@ -97,11 +111,9 @@ export default function NewsPostPage() {
         <SideArrow side="right" to={older} />
         <div className="rounded-2xl bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-white/10 p-6 md:p-10">
         <header className="mb-6">
-          <div className="flex items-center gap-2 mb-3">
-            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize ${badgeOf(item.type)}`}>{item.type}</span>
-            <span className="text-sm text-gray-500 dark:text-gray-400">{item.date}</span>
-          </div>
-          <h1 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">{item.title}</h1>
+          <h1 className="text-lg font-bold text-gray-900 dark:text-white leading-snug">
+            <span className="text-indigo-400">[{item.date}]</span> {item.title}
+          </h1>
         </header>
 
         {photos.length > 0 && <PhotoAlbum key={item.slug} photos={photos} title={item.title} />}
