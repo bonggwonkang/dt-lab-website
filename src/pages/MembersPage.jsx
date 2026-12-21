@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import CopyIconButton from '../components/CopyIconButton'
 import { motion } from 'framer-motion'
 
 const fadeUp = {
@@ -54,52 +54,6 @@ const students = [
     photo: 'member_kim.jpg',
   },
 ]
-
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea')
-  ta.value = text
-  ta.setAttribute('readonly', '')
-  ta.style.position = 'fixed'
-  ta.style.opacity = '0'
-  document.body.appendChild(ta)
-  ta.select()
-  try { document.execCommand('copy') } finally { document.body.removeChild(ta) }
-}
-
-function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text))
-  }
-  fallbackCopy(text)
-  return Promise.resolve()
-}
-
-// Email icon: clicking copies the address and shows a brief tooltip.
-function EmailCopyButton({ email, name }) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef(null)
-  const onClick = () => {
-    copyText(email).then(() => {
-      setCopied(true)
-      clearTimeout(timer.current)
-      timer.current = setTimeout(() => setCopied(false), 1500)
-    })
-  }
-  return (
-    <span className="relative inline-flex">
-      <button type="button" onClick={onClick} title={email} aria-label={`Copy email of ${name}`}
-        className="text-gray-400 hover:text-indigo-400 transition-colors">
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      </button>
-      <span role="status"
-        className={`pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2 whitespace-nowrap rounded-md bg-gray-800 border border-white/10 px-2 py-1 text-xs text-gray-100 shadow-md transition-all duration-200 ${copied ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-1'}`}>
-        {copied ? `Copied: ${email}` : ''}
-      </span>
-    </span>
-  )
-}
 
 function StudentPhoto({ file, name }) {
   const base = import.meta.env.BASE_URL
@@ -176,7 +130,7 @@ export default function MembersPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <h3 className="font-bold text-gray-900 dark:text-white text-lg">{s.nameEn} ({s.name})</h3>
-                      <EmailCopyButton email={s.email} name={s.nameEn} />
+                      <CopyIconButton value={s.email} icon="email" label={`Copy email of ${s.nameEn}`} />
                     </div>
                     <dl className="mt-2 space-y-1 text-sm">
                       <div className="flex gap-2">
