@@ -58,7 +58,7 @@ const domains = [
   },
   {
     title: 'Distribution centers',
-    video: { src: '3D SVSRS.mp4', title: '3D Shuttle-based Storage and Retrieval System Simulation' },
+    video: { src: 'New 3D SBSRS.mp4', title: '3D Shuttle-based Storage and Retrieval System Simulation' },
   },
   {
     title: 'Container terminals',
