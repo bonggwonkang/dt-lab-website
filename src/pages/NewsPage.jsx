@@ -17,7 +17,7 @@ export const items = [
   { id: 'ieie-2026-poster', date: '2026.12', type: 'conference', img: '44.jpg', imgs: ['45.jpg'],
     title: 'Poster presentation at the 2026 IEIE Conference by Seungbin Lee',
     desc: 'Seungbin Lee presented a poster at the 2026 Next-Generation AI, Semiconductor and ICT Conference of the Institute of Electronics and Information Engineers (Kyungpook National University, Daegu, Korea).' },
-  { date: '2026.12', type: 'award', img: '43.jpg',
+  { date: '2026.12', type: 'award', img: '48.jpg', imgs: ['49.jpg'],
     title: 'Selected for the 2026 Top 50 Outstanding Research Achievements',
     desc: 'Our research, "A digital twin calibration for an automated material handling system in a semiconductor fab, Journal of Manufacturing Systems, 2025" was selected as one of the 2026 Top 50 Outstanding Research Achievements (one of 20 in Science and Engineering) by the Ministry of Education, Korea. This research was supported by the Basic Research Program in Science and Engineering (Postdoctoral Fellowship in Korea).',
     url: 'https://www.sciencedirect.com/science/article/pii/S0278612525001049' },

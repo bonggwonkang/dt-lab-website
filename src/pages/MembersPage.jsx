@@ -138,12 +138,12 @@ export default function MembersPage() {
                         <dd className={s.degree === 'Combined BS/MS Researcher' ? 'font-bold text-indigo-400' : 'text-gray-700 dark:text-gray-200'}>{s.degree}</dd>
                       </div>
                       <div className="flex gap-2">
-                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research Interest</dt>
+                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research interest</dt>
                         <dd className="text-gray-700 dark:text-gray-200">{s.research.replace(/\n/g, ' ')}</dd>
                       </div>
                       {s.outcomes && (
                       <div className="flex gap-2">
-                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research Outcomes</dt>
+                        <dt className="w-40 flex-shrink-0 text-gray-500 dark:text-gray-400">Research outcomes</dt>
                         <dd className="text-gray-700 dark:text-gray-200 min-w-0">
                             <ol className="space-y-1.5">
                               {s.outcomes.map((o, i) => (
